@@ -1,89 +1,90 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Brain, ClipboardCheck, Construction, MonitorCog } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { SpeechBubble } from "./speech.bubble";
 
 export const Process = () => {
   const t = useTranslations("process");
 
-  const features = [
+  const steps = [
     {
-      icon: <Brain className="h-10 w-10 text-green-dark" />,
-      title: t("title1"),
-      description: t("description1"),
+      number: "01",
+      stage: t("steps.planning.stage"),
+      title: t("steps.planning.title"),
+      description: t("steps.planning.description"),
     },
     {
-      icon: <ClipboardCheck className="h-10 w-10 text-green-dark" />,
-      title: t("title2"),
-      description: t("description2"),
+      number: "02",
+      stage: t("steps.validation.stage"),
+      title: t("steps.validation.title"),
+      description: t("steps.validation.description"),
     },
     {
-      icon: <MonitorCog className="h-10 w-10 text-green-dark" />,
-      title: t("title3"),
-      description: t("description3"),
+      number: "03",
+      stage: t("steps.execution.stage"),
+      title: t("steps.execution.title"),
+      description: t("steps.execution.description"),
     },
     {
-      icon: <Construction className="h-10 w-10 text-green-dark" />,
-      title: t("title4"),
-      description: t("description4"),
+      number: "04",
+      stage: t("steps.maintenance.stage"),
+      title: t("steps.maintenance.title"),
+      description: t("steps.maintenance.description"),
     },
   ];
 
   return (
     <section
       id="process"
-      className="relative min-h-[calc(100vh-76px)] flex flex-col justify-center py-16 md:py-28 lg:py-36"
+      aria-labelledby="process-heading"
+      className="border-b border-border/60 py-20 sm:py-24"
     >
-      <div className="px-4 md:px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="container-title"
-        >
-          {t("title")}
-        </motion.h2>
+      <div className="container-page">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4 space-y-2 lg:sticky lg:top-24">
+            <h2 id="process-heading" className="section-heading">
+              {t("title")}
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              {t("subtitle")}
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-card/50 backdrop-blur-sm rounded-2xl p-8 border border-border/50 hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300 relative group"
-            >
-              {index === 2 && (
-                <div className="absolute top-6 right-6">
-                  <SpeechBubble
-                    message={t("descriptionCoffee")}
-                    trigger={
-                      <Image
-                        src="/coffee-cup-green.svg"
-                        alt="Coffee Cup"
-                        width={25}
-                        height={25}
-                      />
-                    }
-                  />
+          {/* Pipeline timeline */}
+          <ol className="lg:col-span-8 relative border-l border-border/80 ml-2 pl-7 space-y-8">
+            {steps.map((step) => (
+              <li
+                key={step.number}
+                className="group relative rounded-lg border border-border/70 bg-surface/60 p-5 sm:p-6 transition-all duration-200 hover:border-primary/45 hover:bg-surface"
+              >
+                {/* Commit / stage node on vertical rail */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[35px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-border bg-background transition-colors duration-200 group-hover:border-primary"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60 transition-colors duration-200 group-hover:bg-primary" />
+                </span>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs text-primary">
+                      {step.number}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
+                      {step.title}
+                    </h3>
+                  </div>
+
+                  <span className="rounded-sm border border-border/80 bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground group-hover:text-primary group-hover:border-primary/30 transition-colors">
+                    {step.stage}
+                  </span>
                 </div>
-              )}
 
-              <div className="flex flex-col gap-4">
-                <div className="p-3 w-fit rounded-xl bg-primary/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-300">
-                  {feature.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-emerald-500 transition-colors">
-                  {feature.title}
-                </h3>
-              </div>
-
-              <p className="text-muted-foreground leading-relaxed mt-2">{feature.description}</p>
-            </motion.div>
-          ))}
+                <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

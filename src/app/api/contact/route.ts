@@ -1,0 +1,223 @@
+import { NextRequest, NextResponse } from "next/server";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_BODY_BYTES = 8_192;
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const EXPECTED_TURNSTILE_ACTION = "contact";
+
+interface ContactPayload {
+  name?: unknown;
+  email?: unknown;
+  message?: unknown;
+  website?: unknown;
+  turnstileToken?: unknown;
+}
+
+interface TurnstileVerifyResponse {
+  success: boolean;
+  action?: string;
+  hostname?: string;
+}
+
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+
+function getClientIp(req: NextRequest): string {
+  const cfIp = req.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+
+  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (forwarded) return forwarded;
+
+  return "unknown";
+}
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitStore.get(ip);
+
+  if (!entry || now > entry.resetAt) {
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+
+  if (entry.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return true;
+  }
+
+  entry.count += 1;
+  return false;
+}
+
+async function verifyTurnstile(
+  token: string,
+  clientIp: string,
+): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET;
+  const expectedHostnames = new Set(
+    (process.env.TURNSTILE_HOSTNAMES ?? "")
+      .split(",")
+      .map((h) => h.trim())
+      .filter(Boolean),
+  );
+
+  // In production, Turnstile verification must fail closed if misconfigured.
+  if (!secret) {
+    return process.env.NODE_ENV !== "production";
+  }
+
+  if (
+    token.length === 0 ||
+    token.length > 2048 ||
+    expectedHostnames.size === 0
+  ) {
+    return false;
+  }
+
+  try {
+    const body = new URLSearchParams({
+      secret,
+      response: token,
+    });
+    if (clientIp !== "unknown") {
+      body.set("remoteip", clientIp);
+    }
+
+    const res = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        signal: AbortSignal.timeout(10_000),
+        body,
+      },
+    );
+
+    if (!res.ok) return false;
+
+    const result = (await res.json()) as TurnstileVerifyResponse;
+    return (
+      result.success === true &&
+      result.action === EXPECTED_TURNSTILE_ACTION &&
+      typeof result.hostname === "string" &&
+      expectedHostnames.has(result.hostname)
+    );
+  } catch {
+    return false;
+  }
+}
+
+export async function POST(req: NextRequest): Promise<NextResponse> {
+  const contentType = req.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return NextResponse.json(
+      { error: "unsupported_media_type" },
+      { status: 415 },
+    );
+  }
+
+  const contentLength = Number(req.headers.get("content-length") ?? 0);
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
+  }
+
+  const clientIp = getClientIp(req);
+  if (isRateLimited(clientIp)) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
+
+  let rawText: string;
+  try {
+    rawText = await req.text();
+  } catch {
+    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+  }
+
+  if (rawText.length > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
+  }
+
+  let payload: ContactPayload;
+  try {
+    payload = JSON.parse(rawText) as ContactPayload;
+  } catch {
+    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+  }
+
+  // Honeypot field: bots filling hidden input receive a silent 200 without sending email.
+  if (
+    typeof payload.website === "string" &&
+    payload.website.trim().length > 0
+  ) {
+    return NextResponse.json({ ok: true }, { status: 200 });
+  }
+
+  const name =
+    typeof payload.name === "string"
+      ? payload.name.replace(/[\r\n]+/g, " ").trim()
+      : "";
+  const email =
+    typeof payload.email === "string"
+      ? payload.email.replace(/[\r\n]+/g, "").trim()
+      : "";
+  const message =
+    typeof payload.message === "string" ? payload.message.trim() : "";
+  const turnstileToken =
+    typeof payload.turnstileToken === "string"
+      ? payload.turnstileToken.trim()
+      : "";
+
+  if (name.length < 2 || name.length > 100) {
+    return NextResponse.json({ error: "invalid_name" }, { status: 400 });
+  }
+  if (!EMAIL_REGEX.test(email) || email.length > 160) {
+    return NextResponse.json({ error: "invalid_email" }, { status: 400 });
+  }
+  if (message.length < 10 || message.length > 2000) {
+    return NextResponse.json({ error: "invalid_message" }, { status: 400 });
+  }
+
+  const turnstileValid = await verifyTurnstile(turnstileToken, clientIp);
+  if (!turnstileValid) {
+    return NextResponse.json({ error: "turnstile_failed" }, { status: 403 });
+  }
+
+  const serviceId = process.env.EMAILJS_SERVICE_ID;
+  const templateId = process.env.EMAILJS_TEMPLATE_ID;
+  const publicKey = process.env.EMAILJS_PUBLIC_KEY;
+  const privateKey = process.env.EMAILJS_PRIVATE_KEY;
+
+  if (!serviceId || !templateId || !publicKey) {
+    return NextResponse.json({ error: "service_unavailable" }, { status: 503 });
+  }
+
+  try {
+    const emailRes = await fetch(
+      "https://api.emailjs.com/api/v1.0/email/send",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(10_000),
+        body: JSON.stringify({
+          service_id: serviceId,
+          template_id: templateId,
+          user_id: publicKey,
+          ...(privateKey ? { accessToken: privateKey } : {}),
+          template_params: {
+            name,
+            email,
+            message,
+          },
+        }),
+      },
+    );
+
+    if (!emailRes.ok) {
+      return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
+    }
+
+    return NextResponse.json({ ok: true }, { status: 200 });
+  } catch {
+    return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
+  }
+}

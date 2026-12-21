@@ -1,36 +1,18 @@
+import { cn } from "@/lib/utils";
 import { FC } from "react";
+import { HiOutlineMail } from "react-icons/hi";
 
 type IEmailProps = {
   size?: "xs" | "sm";
+  className?: string;
 };
 
-export const Email: FC<IEmailProps> = ({ size = "sm" }) => {
+export const Email: FC<IEmailProps> = ({ size = "sm", className }) => {
   return (
-    <svg
-      width={size === "sm" ? "22" : "17"}
-      height={size === "sm" ? "22" : "17"}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="text-black dark:text-white"
-    >
-      <path
-        d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-      <rect
-        x="3"
-        y="5"
-        width="18"
-        height="14"
-        rx="2"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      />
-    </svg>
+    <HiOutlineMail
+      aria-hidden="true"
+      size={size === "sm" ? 22 : 16}
+      className={cn("shrink-0", className)}
+    />
   );
 };

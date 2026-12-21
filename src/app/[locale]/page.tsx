@@ -10,7 +10,7 @@ import {
 
 const Page = () => {
   return (
-    <div className="min-h-screen bg-background font-sans antialiased">
+    <div className="min-h-screen bg-background text-foreground font-sans antialiased">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -18,21 +18,22 @@ const Page = () => {
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Yan Kaiky",
-            url: "https://yankaiky.dev",
-            image: "https://yankaiky.dev/me.png",
-            jobTitle: "Full Stack Engineer",
+            url: "https://yankaiky.com.br",
+            image: "https://yankaiky.com.br/me.png",
+            jobTitle: "Full Stack & Mobile Engineer",
             sameAs: [
+              "https://yankaiky.dev",
               "https://yankaiky.com",
-              "https://yankaiky.com.br",
               "https://github.com/yankaiky",
               "https://linkedin.com/in/yankaiky",
             ],
           }),
         }}
       />
+
       <Navbar />
 
-      <main className="px-0 md:px-12 lg:px-24">
+      <main id="main-content" className="relative">
         <Hero />
         <Projects />
         <Stack />

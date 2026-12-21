@@ -10,10 +10,11 @@ import {
 } from "@/components";
 import { usePathname, useRouter } from "@/i18n/routing";
 import { BrazilFlag, USFlag } from "@/icons";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export const TranslateButton = () => {
   const locale = useLocale();
+  const t = useTranslations("a11y");
   const router = useRouter();
   const pathname = usePathname();
 
@@ -23,22 +24,25 @@ export const TranslateButton = () => {
 
   return (
     <Select onValueChange={handleLocaleChange} defaultValue={locale}>
-      <SelectTrigger className="w-[100px] ring-0 border-0 focus-visible:ring-offset-0 focus-visible:ring-0">
-        <SelectValue placeholder={locale === "pt-br" ? "BR" : "EN"} />
+      <SelectTrigger
+        aria-label={t("selectLanguage")}
+        className="h-11 md:h-9 w-[86px] rounded-md border border-border/80 bg-transparent px-2.5 text-xs font-mono font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-colors focus:ring-1 focus:ring-ring"
+      >
+        <SelectValue placeholder={locale === "pt-br" ? "PT" : "EN"} />
       </SelectTrigger>
 
-      <SelectContent>
+      <SelectContent align="end">
         <SelectGroup>
-          <SelectItem value="en">
-            <div className="flex gap-3">
-              <USFlag />
-              <span>EN</span>
+          <SelectItem value="pt-br">
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <BrazilFlag />
+              <span>PT</span>
             </div>
           </SelectItem>
-          <SelectItem value="pt-br">
-            <div className="flex gap-3">
-              <BrazilFlag />
-              <span>BR</span>
+          <SelectItem value="en">
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <USFlag />
+              <span>EN</span>
             </div>
           </SelectItem>
         </SelectGroup>
