@@ -40,7 +40,7 @@
     "role": "Full Stack & Mobile Engineer",
     "location": "Brazil",
     "headline": "I build web systems, mobile apps, and SaaS products.",
-    "description": "I'm Yan Kaiky. I work from database to interface - APIs with Node.js, NestJS, and Go, web apps in React and Next.js, and mobile apps in Flutter and React Native.",
+    "description": "I'm Yan Kaiky. I work from database to interface - APIs with Node.js, NestJS, and Go, web apps in Vite and Next.js, and mobile apps in Flutter and React Native.",
     "primaryCta": "Get in touch",
     "resume": "Resume (PDF)",
     "shortcutHint": "Press ⌘K for quick commands"
@@ -141,10 +141,12 @@
     "send": "Send message",
     "sent": "Message sent. I'll reply soon.",
     "errorGeneric": "Couldn't send right now. Try again or write directly to yankaikys@gmail.com.",
+    "errorRateLimited": "Too many attempts. Please wait a few minutes or email yankaikys@gmail.com directly.",
     "errors": {
       "nameRequired": "Please enter your name.",
       "emailInvalid": "Please enter a valid email address.",
-      "messageRequired": "Please write at least 10 characters."
+      "messageRequired": "Please write at least 10 characters.",
+      "turnstileRequired": "Please complete the security check before sending."
     }
   },
   "footer": {
