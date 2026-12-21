@@ -1,0 +1,156 @@
+{
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo principal",
+    "openMenu": "Abrir menu de navegação",
+    "closeMenu": "Fechar menu de navegação",
+    "toggleTheme": "Alternar tema claro e escuro",
+    "selectLanguage": "Selecionar idioma",
+    "backToTop": "Voltar ao topo",
+    "openCommandPalette": "Abrir paleta de comandos"
+  },
+  "navbar": {
+    "projects": "Projetos",
+    "stack": "Tecnologias",
+    "process": "Como trabalho",
+    "contact": "Contato",
+    "commandHint": "Buscar ou navegar"
+  },
+  "commandPalette": {
+    "placeholder": "Digite um comando ou navegue...",
+    "empty": "Nenhum comando encontrado.",
+    "groups": {
+      "navigation": "Navegação",
+      "actions": "Ações rápidas",
+      "links": "Links externos"
+    },
+    "items": {
+      "projects": "Ir para Projetos",
+      "stack": "Ir para Tecnologias",
+      "process": "Ir para Como trabalho",
+      "contact": "Ir para Contato",
+      "resume": "Baixar Currículo (PDF)",
+      "copyEmail": "Copiar e-mail (yankaikys@gmail.com)",
+      "emailCopied": "E-mail copiado!",
+      "toggleTheme": "Alternar tema Claro / Escuro",
+      "switchLang": "Mudar idioma para Inglês"
+    },
+    "footerHint": "↑↓ navegar · Enter executar · Esc fechar"
+  },
+  "hero": {
+    "role": "Engenheiro Full Stack & Mobile",
+    "location": "Brasil",
+    "headline": "Construo sistemas web, apps mobile e produtos SaaS.",
+    "description": "Sou Yan Kaiky. Trabalho do banco de dados à interface - APIs em Node.js, NestJS e Go, aplicações web em Vite e Next.js, e apps em Flutter e React Native.",
+    "primaryCta": "Entrar em contato",
+    "resume": "Currículo (PDF)",
+    "shortcutHint": "Pressione ⌘K para navegação rápida"
+  },
+  "projects": {
+    "title": "Projetos",
+    "subtitle": "Alguns trabalhos publicados nos últimos anos, entre produtos SaaS, apps mobile e sites.",
+    "viewProject": "Abrir site",
+    "filters": {
+      "all": "Todos",
+      "web": "Web & SaaS",
+      "mobile": "Mobile"
+    },
+    "items": {
+      "widewebs": {
+        "role": "Front-end",
+        "domain": "widewebs.com.br",
+        "description": "Site institucional da Wide Webs, empresa focada no desenvolvimento de plataformas SaaS e sistemas sob medida."
+      },
+      "corretei": {
+        "role": "Mobile & Infra",
+        "domain": "corretei.net",
+        "description": "Aplicativo para vender ou alugar imóveis que conecta proprietários às imobiliárias da região em tempo real, usando React Native, Supabase, Docker e IA nativa."
+      },
+      "boranegocios": {
+        "role": "Full Stack & Mobile",
+        "domain": "boranegocios.com.br",
+        "description": "Plataforma digital que conecta usuários a soluções financeiras reguladas. Construída com Flutter no app e NestJS, Prisma ORM, PostgreSQL e Bun no servidor."
+      },
+      "bistrocafe": {
+        "role": "Front-end",
+        "domain": "menuplacerestaurant.netlify.app",
+        "description": "Landing page para restaurantes e cafés apresentarem cardápio, identidade e informações de visita com foco em leitura rápida no celular."
+      }
+    }
+  },
+  "stack": {
+    "title": "Tecnologias",
+    "subtitle": "O que uso no dia a dia para tirar sistemas do papel e manter em produção.",
+    "diagram": {
+      "client": "Client",
+      "clientSub": "Web & Mobile",
+      "api": "API",
+      "apiSub": "NestJS · Go · Node",
+      "data": "Data",
+      "dataSub": "Postgres · Redis",
+      "cloud": "Cloud",
+      "cloudSub": "Docker · AWS · CI"
+    },
+    "layers": {
+      "frontend": "Front-end",
+      "backend": "Back-end & Dados",
+      "mobile": "Mobile",
+      "devops": "Infra & DevOps"
+    }
+  },
+  "process": {
+    "title": "Como trabalho",
+    "subtitle": "Quatro etapas simples que sigo em projetos novos ou evolução de produtos existentes.",
+    "steps": {
+      "planning": {
+        "stage": "spec",
+        "title": "Planejamento",
+        "description": "Definimos o problema, o escopo real e o cronograma antes de abrir o editor. Sem promessas vagas nem funcionalidade sobrando."
+      },
+      "validation": {
+        "stage": "validate",
+        "title": "Validação",
+        "description": "Testo fluxos críticos, contratos de API e modelagem de dados cedo para evitar surpresas no meio do desenvolvimento."
+      },
+      "execution": {
+        "stage": "build",
+        "title": "Execução",
+        "description": "Entrego em ciclos curtos com código legível, revisão constante e café passado na mesa - você acompanha o sistema funcionando de verdade."
+      },
+      "maintenance": {
+        "stage": "deploy",
+        "title": "Manutenção",
+        "description": "Depois do deploy, acompanho logs, performance, correções e novas demandas conforme o produto ganha usuários."
+      }
+    }
+  },
+  "contact": {
+    "title": "Contato",
+    "subtitle": "Quer conversar sobre um projeto, consultoria ou vaga de engenharia? Me mande uma mensagem por aqui ou direto no e-mail.",
+    "copyEmail": "Copiar",
+    "emailCopied": "Copiado",
+    "whatsapp": "WhatsApp"
+  },
+  "contactForm": {
+    "name": "Nome",
+    "namePlaceholder": "Seu nome",
+    "email": "E-mail",
+    "emailPlaceholder": "voce@empresa.com",
+    "message": "Mensagem",
+    "messagePlaceholder": "Conte sobre o projeto, prazo ou oportunidade...",
+    "sending": "Enviando...",
+    "send": "Enviar mensagem",
+    "sent": "Mensagem enviada. Respondo em breve.",
+    "errorGeneric": "Não foi possível enviar agora. Tente novamente ou escreva direto para yankaikys@gmail.com.",
+    "errorRateLimited": "Muitas tentativas em pouco tempo. Aguarde alguns minutos ou escreva direto para yankaikys@gmail.com.",
+    "errors": {
+      "nameRequired": "Informe seu nome.",
+      "emailInvalid": "Informe um e-mail válido.",
+      "messageRequired": "Escreva uma mensagem com pelo menos 10 caracteres.",
+      "turnstileRequired": "Conclua a verificação de segurança antes de enviar."
+    }
+  },
+  "footer": {
+    "allRightsReserved": "Todos os direitos reservados",
+    "builtWith": "Código limpo e café."
+  }
+}

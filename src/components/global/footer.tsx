@@ -1,24 +1,41 @@
 "use client";
 
 import { SocialMedias, YanKaiky } from "@/components";
+import { ArrowUp, Coffee } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 
 export const Footer = () => {
   const t = useTranslations("footer");
+  const tA11y = useTranslations("a11y");
 
   return (
-    <footer className="border-t bg-container-gradient-light dark:bg-container-gradient h-20">
-      <div className="flex items-center justify-center w-full shrink-0 md:justify-between py-2 px-4 md:px-10">
-        <SocialMedias />
-
-        <p className="text-xs md:mr-28 font-bold text-white">
-          {`© ${new Date().getFullYear()} Yan Kaiky. ${t(
-            "allRightsReserved"
-          )}.`}
-        </p>
-
-        <div className="hidden md:inline-block">
+    <footer className="border-t border-border/80 bg-background py-10">
+      <div className="container-page flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <YanKaiky size="sm" />
+          <SocialMedias compact />
+        </div>
+
+        <div className="pt-6 border-t border-border/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted-foreground">
+          <p>
+            © {new Date().getFullYear()} Yan Kaiky. {t("allRightsReserved")}.
+          </p>
+
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+              <Coffee className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              <span>{t("builtWith")}</span>
+            </span>
+
+            <Link
+              href="#hero"
+              aria-label={tA11y("backToTop")}
+              className="inline-flex items-center justify-center h-9 w-9 rounded-md border border-border bg-surface text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+            >
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
