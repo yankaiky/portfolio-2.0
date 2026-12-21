@@ -213,6 +213,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     );
 
     if (!emailRes.ok) {
+      const reason = await emailRes.text().catch(() => "");
+      console.error(`[contact] EmailJS rejected (${emailRes.status}):`, reason);
       return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
     }
 
