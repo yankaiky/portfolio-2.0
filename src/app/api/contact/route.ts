@@ -1,3 +1,4 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextRequest, NextResponse } from "next/server";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,13 +51,28 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+async function getEnvVar(key: string): Promise<string | undefined> {
+  try {
+    const ctx = await getCloudflareContext({ async: true });
+    const envRecord = ctx.env as unknown as Record<string, unknown>;
+    const cfVal = envRecord[key];
+    if (typeof cfVal === "string" && cfVal.length > 0) {
+      return cfVal;
+    }
+  } catch {
+    // Outside Cloudflare runtime (e.g., local `next dev`), fallback to process.env.
+  }
+  return process.env[key];
+}
+
 async function verifyTurnstile(
   token: string,
   clientIp: string,
 ): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET;
+  const secret = await getEnvVar("TURNSTILE_SECRET");
+  const rawHostnames = (await getEnvVar("TURNSTILE_HOSTNAMES")) ?? "";
   const expectedHostnames = new Set(
-    (process.env.TURNSTILE_HOSTNAMES ?? "")
+    rawHostnames
       .split(",")
       .map((h) =>
         h
@@ -216,10 +232,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "turnstile_failed" }, { status: 403 });
   }
 
-  const serviceId = process.env.EMAILJS_SERVICE_ID;
-  const templateId = process.env.EMAILJS_TEMPLATE_ID;
-  const publicKey = process.env.EMAILJS_PUBLIC_KEY;
-  const privateKey = process.env.EMAILJS_PRIVATE_KEY;
+  const serviceId = await getEnvVar("EMAILJS_SERVICE_ID");
+  const templateId = await getEnvVar("EMAILJS_TEMPLATE_ID");
+  const publicKey = await getEnvVar("EMAILJS_PUBLIC_KEY");
+  const privateKey = await getEnvVar("EMAILJS_PRIVATE_KEY");
 
   if (!serviceId || !templateId || !publicKey) {
     return NextResponse.json({ error: "service_unavailable" }, { status: 503 });
