@@ -62,7 +62,7 @@ export const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Editorial copy column */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="lg:col-span-7 space-y-7"
@@ -152,7 +152,7 @@ export const Hero = () => {
 
           {/* Editorial portrait with technical corner ticks */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.06, ease: "easeOut" }}
             className="lg:col-span-5 lg:justify-self-end w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]"

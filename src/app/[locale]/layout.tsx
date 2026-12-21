@@ -135,7 +135,7 @@ const RootLayout: FC<IRootLayoutProps> = async ({ children, params }) => {
       className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body>
+      <body suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

@@ -90,7 +90,7 @@ export const HardSkills = () => {
     <div className="space-y-10">
       {/* Live system flow diagram */}
       <div className="rounded-lg border border-border/80 bg-surface/60 p-4 sm:p-5">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 relative">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6 relative">
           {nodes.map((node, index) => {
             const active =
               hoveredLayer === node.id ||
@@ -104,10 +104,10 @@ export const HardSkills = () => {
                   onFocus={() => setHoveredLayer(node.id)}
                   onBlur={() => setHoveredLayer(null)}
                   className={cn(
-                    "w-full rounded-md border px-3.5 py-3 text-left transition-all duration-200",
+                    "w-full rounded-md border px-3.5 py-3 text-left transition-all duration-200 hover:-translate-y-0.5",
                     active
-                      ? "border-primary bg-primary/10"
-                      : "border-border/80 bg-background/80 hover:border-foreground/25",
+                      ? "border-primary bg-primary/10 shadow-sm"
+                      : "border-border/80 bg-background/80 hover:border-primary/50",
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -117,8 +117,8 @@ export const HardSkills = () => {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "h-1.5 w-1.5 rounded-full transition-colors",
-                        active ? "bg-primary" : "bg-muted-foreground/40",
+                        "h-2 w-2 rounded-full transition-colors",
+                        active ? "bg-primary animate-pulse" : "bg-primary/45",
                       )}
                     />
                   </div>
@@ -131,7 +131,7 @@ export const HardSkills = () => {
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 8"
-                    className="hidden lg:block w-3 h-2 shrink-0 -mr-3 text-primary overflow-visible"
+                    className="hidden lg:block absolute -right-6 top-1/2 -translate-y-1/2 w-6 h-2 text-primary pointer-events-none"
                   >
                     <line
                       x1="0"
@@ -139,7 +139,7 @@ export const HardSkills = () => {
                       x2="24"
                       y2="4"
                       stroke="currentColor"
-                      strokeOpacity="0.25"
+                      strokeOpacity="0.3"
                       strokeWidth="1.5"
                     />
                     <line
@@ -148,7 +148,8 @@ export const HardSkills = () => {
                       x2="24"
                       y2="4"
                       stroke="currentColor"
-                      strokeWidth="1.5"
+                      strokeWidth="2"
+                      strokeLinecap="round"
                       className="animate-pulse-dash"
                     />
                   </svg>
