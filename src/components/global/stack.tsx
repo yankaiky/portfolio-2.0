@@ -1,7 +1,6 @@
 "use client";
 
-import { BackgroundDots, HardSkills } from "@/components";
-import { motion } from "framer-motion";
+import { HardSkills } from "@/components";
 import { useTranslations } from "next-intl";
 
 export const Stack = () => {
@@ -10,20 +9,19 @@ export const Stack = () => {
   return (
     <section
       id="stack"
-      aria-label="Tecnologias e Hard Skills"
-      className="relative min-h-[calc(100vh-76px)] flex items-center py-12 md:py-24 lg:py-32"
+      aria-labelledby="stack-heading"
+      className="border-b border-border/80 py-20 sm:py-24 lg:py-28 bg-secondary/20"
     >
-      <BackgroundDots />
-
-      <div className="relative px-4 md:px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="container-title"
-        >
-          {t("title")}
-        </motion.h2>
+      <div className="container-page space-y-12">
+        <div className="max-w-2xl space-y-3">
+          <p className="section-eyebrow">{t("eyebrow")}</p>
+          <h2 id="stack-heading" className="section-heading">
+            {t("title")}
+          </h2>
+          <p className="text-base text-muted-foreground leading-relaxed">
+            {t("subtitle")}
+          </p>
+        </div>
 
         <HardSkills />
       </div>

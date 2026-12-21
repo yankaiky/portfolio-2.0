@@ -1,7 +1,6 @@
 "use client";
 
 import { ProjectCard } from "@/components";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 export const Projects = () => {
@@ -9,67 +8,67 @@ export const Projects = () => {
 
   const projects = [
     {
-      title: "Wide Webs.",
-      description: t("firstProject"),
-      image: "/widewebs.png",
+      index: "01",
+      title: "Wide Webs",
+      category: t("items.widewebs.category"),
+      role: t("items.widewebs.role"),
+      description: t("items.widewebs.description"),
+      image: "/projects/widewebs.webp",
       link: "https://widewebs.com.br",
-      tags: ["React.js", "TailwindCSS", "Motion", "Vite"],
+      tags: ["React", "TypeScript", "TailwindCSS", "Vite"],
     },
     {
+      index: "02",
       title: "Corretei",
-      description: t("secondProject"),
-      image: "/corretei.png",
+      category: t("items.corretei.category"),
+      role: t("items.corretei.role"),
+      description: t("items.corretei.description"),
+      image: "/projects/corretei.webp",
       link: "https://corretei.net/",
-      tags: ["React Native", "Supabase", "Docker", "AI Nativa"],
+      tags: ["React Native", "Supabase", "Docker", "Native AI"],
     },
     {
+      index: "03",
       title: "Bora Negócios",
-      description: t("thirdProject"),
-      image: "/boranegocios.png",
+      category: t("items.boranegocios.category"),
+      role: t("items.boranegocios.role"),
+      description: t("items.boranegocios.description"),
+      image: "/projects/boranegocios.webp",
       link: "https://boranegocios.com.br",
-      tags: ["Flutter", "NestJS", "Prisma ORM", "Postgres", "Bun"],
+      tags: ["Flutter", "NestJS", "Prisma ORM", "PostgreSQL", "Bun"],
     },
     {
+      index: "04",
       title: "Bistro Café",
-      description: t("fourthProject"),
-      image: "/bistro-café.png",
+      category: t("items.bistrocafe.category"),
+      role: t("items.bistrocafe.role"),
+      description: t("items.bistrocafe.description"),
+      image: "/projects/bistro-cafe.webp",
       link: "https://menuplacerestaurant.netlify.app",
-      tags: ["React.js", "Motion", "TailwindCSS", "NPM"],
+      tags: ["React", "Framer Motion", "TailwindCSS"],
     },
   ];
 
   return (
     <section
       id="projects"
-      aria-label="Projetos desenvolvidos"
-      className="min-h-[calc(100vh-76px)] flex items-center py-12 md:py-24 lg:py-32"
+      aria-labelledby="projects-heading"
+      className="border-b border-border/80 py-20 sm:py-24 lg:py-28"
     >
-      <div className="px-4 md:px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="container-title"
-        >
-          {t("title")}
-        </motion.h2>
-        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <ProjectCard
-                key={index}
-                title={project.title}
-                description={project.description}
-                image={project.image}
-                link={project.link}
-                tags={project.tags}
-              />
-            </motion.div>
+      <div className="container-page space-y-12">
+        <div className="max-w-2xl space-y-3">
+          <p className="section-eyebrow">{t("eyebrow")}</p>
+          <h2 id="projects-heading" className="section-heading">
+            {t("title")}
+          </h2>
+          <p className="text-base text-muted-foreground leading-relaxed">
+            {t("subtitle")}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {projects.map((project) => (
+            <ProjectCard key={project.title} {...project} />
           ))}
         </div>
       </div>

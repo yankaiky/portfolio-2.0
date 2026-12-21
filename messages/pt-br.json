@@ -1,59 +1,146 @@
 {
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo principal",
+    "openMenu": "Abrir menu de navegação",
+    "closeMenu": "Fechar menu de navegação",
+    "toggleTheme": "Alternar tema claro e escuro",
+    "selectLanguage": "Selecionar idioma",
+    "backToTop": "Voltar ao topo"
+  },
   "navbar": {
-    "hero": "Hero",
+    "hero": "Início",
     "projects": "Projetos",
-    "stack": "Tecnologias",
+    "stack": "Arquitetura",
     "process": "Processo",
-    "contact": "Contato"
+    "contact": "Contato",
+    "cta": "Iniciar projeto"
   },
   "hero": {
-    "description": "Transformo ideias em experiências digitais inovadoras, utilizando tecnologias de ponta. Especialista em criar soluções intuitivas e elegantes para desafios complexos. E, claro, um grande apreciador de café!",
-    "developer": "Chega mais! ☕",
-    "developerCoffee": "Aproveitando que você tá aqui, que tal mais um café? ☕️",
-    "resume": "Currículo",
-    "contact": "Contato"
+    "availability": "Disponível para projetos, consultoria e produtos SaaS",
+    "role": "Full Stack & Mobile Engineer",
+    "headline": "Software Web, Mobile e SaaS construído para produção.",
+    "description": "Projeto e entrego aplicações completas — da arquitetura de APIs e banco de dados à interface web e mobile — com código previsível, performance real e foco no negócio.",
+    "primaryCta": "Iniciar um projeto",
+    "resume": "Baixar currículo",
+    "metrics": {
+      "platforms": "Web, iOS & Android",
+      "platformsLabel": "Entrega ponta a ponta",
+      "architecture": "TypeScript · NestJS · Cloud",
+      "architectureLabel": "Arquitetura escalável",
+      "coffee": "Specialty Coffee",
+      "coffeeLabel": "Combustível oficial"
+    },
+    "workbench": {
+      "status": "production-ready",
+      "tabArchitecture": "architecture.ts",
+      "tabDelivery": "delivery.sh",
+      "tabProfile": "profile.json"
+    }
   },
   "projects": {
-    "title": "Projetos",
-    "firstProject": "A Wide Webs é uma empresa de tecnologia especializada no desenvolvimento de plataformas SaaS, sistemas personalizados e soluções digitais inovadoras.",
-    "secondProject": "O caminho mais rápido para vender ou alugar o seu imóvel. Você cadastra o imóvel e, na hora, é conectado com as imobiliárias da sua região.",
-    "thirdProject": "Bora Negócios é uma plataforma digital que conecta os usuários a soluções financeiras reguladas, com total segurança, transparência e acompanhamento profissional.",
-    "fourthProject": "Uma landing page elegante e moderna, ideal para estabelecimentos que ainda não possuem um site e querem destacar sua identidade gastronômica na internet."
-  },
-  "projectCard": {
-    "view": "Website",
-    "gitHubView": "GitHub"
+    "eyebrow": "01 / Projetos em Produção",
+    "title": "Produtos reais entregues ponta a ponta",
+    "subtitle": "Sistemas web, plataformas SaaS e aplicativos mobile desenvolvidos com foco em conversão, estabilidade e escala.",
+    "viewProject": "Acessar projeto",
+    "items": {
+      "widewebs": {
+        "category": "SaaS & Web",
+        "role": "Arquitetura & Front-end",
+        "description": "Site institucional e vitrine técnica da Wide Webs, empresa focada em plataformas SaaS, sistemas sob medida e produtos digitais de alta performance."
+      },
+      "corretei": {
+        "category": "Mobile & IA",
+        "role": "Mobile & Infraestrutura",
+        "description": "Aplicativo para venda e locação de imóveis que conecta proprietários a imobiliárias da região em tempo real, com IA nativa e backend em Supabase + Docker."
+      },
+      "boranegocios": {
+        "category": "Fintech & Mobile",
+        "role": "Full Stack & Mobile",
+        "description": "Plataforma digital que conecta usuários a operações financeiras reguladas com rastreabilidade, construída em Flutter, NestJS, Prisma ORM e PostgreSQL."
+      },
+      "bistrocafe": {
+        "category": "Web & Conversão",
+        "role": "Design & Engenharia Front-end",
+        "description": "Landing page de alto impacto para gastronomia, projetada para restaurantes e cafés apresentarem cardápio, identidade e reservas com carregamento rápido."
+      }
+    }
   },
   "stack": {
-    "title": "Tecnologias"
+    "eyebrow": "02 / Arquitetura & Stack",
+    "title": "Ferramentas certas em cada camada do sistema",
+    "subtitle": "Domínio prático do cliente ao servidor para reduzir atrito entre design, engenharia e infraestrutura.",
+    "layers": {
+      "frontend": {
+        "title": "Front-end",
+        "summary": "Interfaces responsivas, acessíveis e rápidas com tipagem estrita e foco em experiência do usuário."
+      },
+      "backend": {
+        "title": "Back-end & Dados",
+        "summary": "APIs seguras, modelagem relacional/NoSQL, filas, cache e regras de negócio desacopladas."
+      },
+      "mobile": {
+        "title": "Mobile",
+        "summary": "Apps nativos multiplataforma para iOS e Android com experiência fluida e integração contínua."
+      },
+      "devops": {
+        "title": "DevOps & Cloud",
+        "summary": "Containers, automação de deploy, observabilidade e ambientes estáveis prontos para escalar."
+      }
+    }
   },
   "process": {
-    "title": "Etapas do Processo",
-    "title1": "Planejamento",
-    "description1": "Fase inicial onde são definidos objetivos, estratégias, recursos e cronogramas, criando um roteiro claro para alcançar os resultados desejados.",
-    "title2": "Validação",
-    "description2": "Etapa de testes e ajustes para confirmar a viabilidade do planejamento, garantindo que as expectativas e os resultados sejam realistas e alcançáveis.",
-    "title3": "Execução",
-    "description3": "Momento de colocar o planejamento em prática, coordenando recursos e ações para transformar ideias em resultados concretos.",
-    "descriptionCoffee": "Pausa pra um café! ☕️",
-    "title4": "Manutenção",
-    "description4": "Fase contínua de monitoramento, correção e melhoria, assegurando que o que foi implementado opere com eficiência, segurança e alinhamento aos objetivos iniciais."
+    "eyebrow": "03 / Processo de Engenharia",
+    "title": "Do escopo inicial à operação contínua",
+    "subtitle": "Um fluxo objetivo em quatro etapas para tirar ideias do papel sem retrabalho e com entregas previsíveis.",
+    "coffeeNote": "pausa pro café",
+    "steps": {
+      "planning": {
+        "title": "Planejamento",
+        "description": "Levantamento de requisitos, definição de escopo técnico, prioridades de negócio e cronograma realista antes de escrever a primeira linha de código."
+      },
+      "validation": {
+        "title": "Validação",
+        "description": "Prototipação, validação de fluxos críticos e arquitetura de dados para eliminar riscos técnicos e alinhar expectativas cedo."
+      },
+      "execution": {
+        "title": "Execução",
+        "description": "Desenvolvimento iterativo com entregas frequentes, código limpo, revisão de performance e comunicação direta em cada marco."
+      },
+      "maintenance": {
+        "title": "Manutenção",
+        "description": "Monitoramento em produção, ajustes finos, atualizações de segurança e evolução contínua acompanhando o crescimento do produto."
+      }
+    }
   },
   "contact": {
-    "title": "Entre em Contato"
+    "eyebrow": "04 / Contato",
+    "title": "Vamos tirar seu próximo produto do papel",
+    "subtitle": "Tem um projeto web, mobile ou SaaS em mente — ou uma vaga de engenharia? Envie uma mensagem direta ou chame nos canais abaixo.",
+    "directChannels": "Canais diretos",
+    "copyEmail": "Copiar e-mail",
+    "emailCopied": "E-mail copiado!",
+    "responseTime": "Resposta habitual em até 24h úteis.",
+    "whatsappCta": "Chamar no WhatsApp"
   },
   "contactForm": {
     "name": "Nome",
+    "namePlaceholder": "Seu nome",
+    "email": "E-mail",
+    "emailPlaceholder": "voce@empresa.com",
     "message": "Mensagem",
+    "messagePlaceholder": "Conte brevemente sobre o projeto, prazo ou oportunidade...",
     "sending": "Enviando...",
-    "send": "Enviar Mensagem",
-    "sent": "Mensagem Enviada!"
-  },
-  "contactAnimation": {
-    "hover": "Chega mais com o mouse!",
-    "message": "Oi, eu sou a Boo! 👻 Quer falar com o gênio que me trouxe à (des)existência? Manda um sinal de fumaça, um WhatsApp ou até um boo no direct! ✌🏾"
+    "send": "Enviar mensagem",
+    "sent": "Mensagem enviada com sucesso. Retorno em breve!",
+    "errorGeneric": "Não foi possível enviar agora. Tente novamente ou use o e-mail direto.",
+    "errors": {
+      "nameRequired": "Informe seu nome (mínimo 2 caracteres).",
+      "emailInvalid": "Informe um endereço de e-mail válido.",
+      "messageRequired": "Escreva uma mensagem com pelo menos 10 caracteres."
+    }
   },
   "footer": {
-    "allRightsReserved": "Todos os direitos reservados"
+    "allRightsReserved": "Todos os direitos reservados",
+    "builtWith": "Feito com código limpo e café."
   }
 }

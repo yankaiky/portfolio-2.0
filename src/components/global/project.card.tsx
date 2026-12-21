@@ -1,90 +1,90 @@
-import { Button, Card, CardContent, CardFooter } from "@/components";
-import { Globe } from "lucide-react";
+"use client";
+
+import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
 import { FC } from "react";
 
-interface ProjectCardProps {
+type IProjectCardProps = {
+  index: string;
   title: string;
+  category: string;
+  role: string;
   description: string;
   image: string;
-  link?: string;
-  tags?: string[];
-}
+  link: string;
+  tags: string[];
+};
 
-export const ProjectCard: FC<ProjectCardProps> = ({
+export const ProjectCard: FC<IProjectCardProps> = ({
+  index,
   title,
+  category,
+  role,
   description,
   image,
   link,
-  tags = [],
+  tags,
 }) => {
-  const t = useTranslations("projectCard");
+  const t = useTranslations("projects");
 
   return (
-    <Card className="overflow-hidden rounded-2xl flex flex-col h-full hover:shadow-xl transition-all duration-300 border-border/50 group">
-      <div className="relative aspect-video overflow-hidden">
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col rounded-lg border border-border bg-surface overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {/* Visual preview */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-secondary/40">
         <Image
-          src={image || "/placeholder.svg"}
-          alt={`Imagem do projeto ${title}`}
+          src={image}
+          alt={title}
           fill
-          priority={title === "GramHub"} // Exemplo de priorização
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.025]"
         />
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
       </div>
-      <CardContent className="p-6 flex-grow">
-        <h3 className="font-bold text-2xl mb-2 group-hover:text-primary transition-colors">
-          {title}
-        </h3>
-        <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-          {description}
-        </p>
-        <div className="flex flex-wrap gap-2">
+
+      {/* Editorial body */}
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 gap-5">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-3 font-mono text-xs text-muted-foreground">
+            <span>
+              {index} · {category}
+            </span>
+            <span className="truncate">{role}</span>
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-xl font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
+              {title}
+            </h3>
+            <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors shrink-0">
+              <span>{t("viewProject")}</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </div>
+
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            {description}
+          </p>
+        </div>
+
+        <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Stack">
           {tags.map((tag) => (
-            <span
+            <li
               key={tag}
-              className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/20"
+              className="rounded-sm border border-border/80 bg-secondary/50 px-2 py-0.5 font-mono text-[11px] text-foreground/85"
             >
               {tag}
-            </span>
+            </li>
           ))}
-        </div>
-      </CardContent>
-      <CardFooter className="p-6 pt-0 flex flex-wrap justify-between items-center gap-2 mt-auto">
-        <div className="flex gap-3 w-full">
-          {link ? (
-            <Button
-              asChild
-              size="sm"
-              className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-md hover:shadow-emerald-500/20 group/btn"
-            >
-              <Link
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2"
-              >
-                <Globe className="w-4 h-4" />
-                {t("view")}
-                <span className="opacity-0 -ml-2 group-hover/btn:opacity-100 group-hover/btn:ml-0 transition-all duration-300">
-                  →
-                </span>
-              </Link>
-            </Button>
-          ) : (
-            <Button
-              size="sm"
-              disabled
-              className="flex-1 opacity-50 cursor-not-allowed"
-            >
-              <Globe className="w-4 h-4 mr-2" />
-              {t("view")}
-            </Button>
-          )}
-        </div>
-      </CardFooter>
-    </Card>
+        </ul>
+      </div>
+    </a>
   );
 };

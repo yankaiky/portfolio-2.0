@@ -1,94 +1,113 @@
-import { Card } from "@/components";
-import { Backend, DevOps, Frontend, Mobile } from "@/icons";
-import { motion } from "framer-motion";
+"use client";
 
-const technologies = [
-  {
-    category: "Front-end",
-    icon: <Frontend />,
-    skills: [
-      "React.js",
-      "Vite",
-      "Next.js",
-      "TypeScript",
-      "TailwindCSS",
-      "Redux",
-      "GraphQL",
-      "Material UI",
-    ],
-  },
-  {
-    category: "Back-end",
-    icon: <Backend />,
-    skills: [
-      "Node.js",
-      "Nest.js",
-      "Golang",
-      "Adonis.js",
-      "PHP",
-      "Java",
-      "Redis",
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-    ],
-  },
-  {
-    category: "Mobile",
-    icon: <Mobile />,
-    skills: ["Flutter", "React Native", "Expo"],
-  },
-  {
-    category: "DevOps",
-    icon: <DevOps />,
-    skills: [
-      "Docker",
-      "AWS",
-      "DigitalOcean",
-      "DNS",
-      "CI/CD",
-      "Git",
-      "Linux",
-      "Apache",
-      "Nginx",
-    ],
-  },
-];
+import { Backend, DevOps, Frontend, Mobile } from "@/icons";
+import { useTranslations } from "next-intl";
 
 export const HardSkills = () => {
+  const t = useTranslations("stack.layers");
+
+  const layers = [
+    {
+      code: "01",
+      title: t("frontend.title"),
+      summary: t("frontend.summary"),
+      icon: <Frontend />,
+      skills: [
+        "React.js",
+        "Next.js",
+        "TypeScript",
+        "Vite",
+        "TailwindCSS",
+        "Redux",
+        "GraphQL",
+        "Material UI",
+      ],
+    },
+    {
+      code: "02",
+      title: t("backend.title"),
+      summary: t("backend.summary"),
+      icon: <Backend />,
+      skills: [
+        "Node.js",
+        "NestJS",
+        "Golang",
+        "AdonisJS",
+        "PostgreSQL",
+        "Prisma ORM",
+        "Redis",
+        "MySQL",
+        "MongoDB",
+        "PHP",
+        "Java",
+      ],
+    },
+    {
+      code: "03",
+      title: t("mobile.title"),
+      summary: t("mobile.summary"),
+      icon: <Mobile />,
+      skills: ["Flutter", "React Native", "Expo"],
+    },
+    {
+      code: "04",
+      title: t("devops.title"),
+      summary: t("devops.summary"),
+      icon: <DevOps />,
+      skills: [
+        "Docker",
+        "AWS",
+        "DigitalOcean",
+        "CI/CD",
+        "Nginx",
+        "Apache",
+        "Linux",
+        "DNS",
+        "Git",
+      ],
+    },
+  ];
+
   return (
-    <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {technologies.map((tech, index) => (
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: index * 0.1 }}
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {layers.map((layer) => (
+        <article
+          key={layer.code}
+          className="flex flex-col justify-between gap-6 rounded-lg border border-border bg-surface p-6 transition-colors duration-200 hover:border-foreground/25"
         >
-          <Card
-            key={tech.category.toLowerCase()}
-            className="p-6 h-full rounded-2xl hover:shadow-lg hover:border-emerald-500/30 transition-all duration-300 group border-border/50"
-          >
-            <div className="flex items-center justify-start gap-4 mb-6">
-              <div className="p-2 bg-primary/10 rounded-lg text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-300">
-                {tech.icon}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-secondary/60 text-primary">
+                  {layer.icon}
+                </div>
+                <div>
+                  <span className="block font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                    Layer {layer.code}
+                  </span>
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                    {layer.title}
+                  </h3>
+                </div>
               </div>
-              <h3 className="text-xl font-bold tracking-tight group-hover:text-emerald-500 transition-colors">
-                {tech.category}
-              </h3>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {tech.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="inline-flex items-center rounded-md bg-secondary px-2.5 py-1 text-sm font-medium text-secondary-foreground group-hover:bg-emerald-500/10 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </Card>
-        </motion.div>
+
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {layer.summary}
+            </p>
+          </div>
+
+          <ul className="flex flex-wrap gap-1.5" aria-label={layer.title}>
+            {layer.skills.map((skill) => (
+              <li
+                key={skill}
+                className="rounded-sm border border-border/80 bg-background px-2.5 py-1 font-mono text-xs text-foreground/90"
+              >
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </article>
       ))}
     </div>
   );

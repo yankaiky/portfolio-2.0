@@ -1,59 +1,146 @@
 {
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "toggleTheme": "Toggle light and dark theme",
+    "selectLanguage": "Select language",
+    "backToTop": "Back to top"
+  },
   "navbar": {
-    "hero": "Hero",
+    "hero": "Home",
     "projects": "Projects",
-    "stack": "Stack",
+    "stack": "Architecture",
     "process": "Process",
-    "contact": "Contact"
+    "contact": "Contact",
+    "cta": "Start a project"
   },
   "hero": {
-    "description": "Turning ideas into innovative digital experiences with cutting-edge technologies. Specialized in creating intuitive and elegant solutions for complex challenges. And, of course, a big coffee enthusiast!",
-    "developer": "Come closer! ☕",
-    "developerCoffee": "Since you're already here, how about another coffee? ☕️",
-    "resume": "Resume",
-    "contact": "Contact"
+    "availability": "Available for projects, consulting & SaaS products",
+    "role": "Full Stack & Mobile Engineer",
+    "headline": "Web, Mobile & SaaS software built for production.",
+    "description": "I architect and ship complete products — from APIs and databases to web and mobile interfaces — with predictable code, real performance, and business focus.",
+    "primaryCta": "Start a project",
+    "resume": "Download resume",
+    "metrics": {
+      "platforms": "Web, iOS & Android",
+      "platformsLabel": "End-to-end delivery",
+      "architecture": "TypeScript · NestJS · Cloud",
+      "architectureLabel": "Scalable architecture",
+      "coffee": "Specialty Coffee",
+      "coffeeLabel": "Official fuel"
+    },
+    "workbench": {
+      "status": "production-ready",
+      "tabArchitecture": "architecture.ts",
+      "tabDelivery": "delivery.sh",
+      "tabProfile": "profile.json"
+    }
   },
   "projects": {
-    "title": "Projects",
-    "firstProject": "Wide Webs is a technology company specializing in SaaS platforms, custom software, and innovative digital solutions.",
-    "secondProject": "The fastest way to sell or rent your property. You register the property and instantly connect with real estate agencies in your region.",
-    "thirdProject": "Bora Negócios is a digital platform that connects users to regulated financial solutions, with complete security, transparency, and professional support.",
-    "fourthProject": "A sleek and modern landing page, perfect for establishments that don't yet have a website and want to highlight their culinary identity online."
-  },
-  "projectCard": {
-    "view": "Website",
-    "gitHubView": "GitHub"
+    "eyebrow": "01 / Shipped Work",
+    "title": "Real products delivered end to end",
+    "subtitle": "Web applications, SaaS platforms, and mobile apps engineered for conversion, reliability, and scale.",
+    "viewProject": "Visit project",
+    "items": {
+      "widewebs": {
+        "category": "SaaS & Web",
+        "role": "Architecture & Front-end",
+        "description": "Corporate platform and technical showcase for Wide Webs, a software studio specializing in SaaS products, custom systems, and high-performance web apps."
+      },
+      "corretei": {
+        "category": "Mobile & AI",
+        "role": "Mobile & Infrastructure",
+        "description": "Real estate mobile app connecting property owners with local agencies in real time, powered by native AI features, Supabase, and Docker."
+      },
+      "boranegocios": {
+        "category": "Fintech & Mobile",
+        "role": "Full Stack & Mobile",
+        "description": "Digital platform connecting users to regulated financial solutions with full traceability, built with Flutter, NestJS, Prisma ORM, and PostgreSQL."
+      },
+      "bistrocafe": {
+        "category": "Web & Conversion",
+        "role": "Design & Front-end Engineering",
+        "description": "High-impact culinary landing page built for restaurants and cafés to present their menu, identity, and reservations with fast load times."
+      }
+    }
   },
   "stack": {
-    "title": "Tech Stack"
+    "eyebrow": "02 / Architecture & Stack",
+    "title": "The right tools across every system layer",
+    "subtitle": "Hands-on ownership from client to infrastructure to keep design, engineering, and delivery aligned.",
+    "layers": {
+      "frontend": {
+        "title": "Front-end",
+        "summary": "Responsive, accessible, fast interfaces built with strict TypeScript and sharp UX attention."
+      },
+      "backend": {
+        "title": "Back-end & Data",
+        "summary": "Secure APIs, relational and NoSQL data modeling, caching, and decoupled business rules."
+      },
+      "mobile": {
+        "title": "Mobile",
+        "summary": "Cross-platform iOS and Android apps with native feel and reliable continuous delivery."
+      },
+      "devops": {
+        "title": "DevOps & Cloud",
+        "summary": "Containers, CI/CD pipelines, observability, and stable environments ready to scale."
+      }
+    }
   },
   "process": {
-    "title": "Process",
-    "title1": "Planning",
-    "description1": "Initial phase where objectives, strategies, resources, and timelines are defined, creating a clear roadmap to achieve the desired results.",
-    "title2": "Validation",
-    "description2": "Testing and adjustment phase to confirm the feasibility of the plan, ensuring that expectations and outcomes are realistic and achievable.",
-    "title3": "Execution",
-    "description3": "Phase of putting the plan into action, coordinating resources, and tasks to turn ideas into tangible results.",
-    "descriptionCoffee": "Time for a coffee break! ☕️",
-    "title4": "Maintenance",
-    "description4": "Ongoing phase of monitoring, correction, and improvement, ensuring that what has been implemented operates efficiently, safely, and in alignment with the initial goals."
+    "eyebrow": "03 / Engineering Process",
+    "title": "From initial scope to ongoing operation",
+    "subtitle": "A straightforward four-stage workflow designed to ship without rework and keep every milestone predictable.",
+    "coffeeNote": "coffee break",
+    "steps": {
+      "planning": {
+        "title": "Planning",
+        "description": "Requirements discovery, technical scope, business priorities, and a realistic roadmap defined before writing the first line of code."
+      },
+      "validation": {
+        "title": "Validation",
+        "description": "Prototyping, critical flow validation, and data modeling to catch technical risks and align expectations early."
+      },
+      "execution": {
+        "title": "Execution",
+        "description": "Iterative engineering with frequent builds, clean code, performance reviews, and direct communication at every milestone."
+      },
+      "maintenance": {
+        "title": "Maintenance",
+        "description": "Production monitoring, fine-tuning, security updates, and continuous improvements as the product grows."
+      }
+    }
   },
   "contact": {
-    "title": "Get in Touch"
+    "eyebrow": "04 / Contact",
+    "title": "Let's build your next product",
+    "subtitle": "Have a web, mobile, or SaaS project in mind — or an engineering role to discuss? Send a direct message or reach out below.",
+    "directChannels": "Direct channels",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied!",
+    "responseTime": "Typical reply within 24 business hours.",
+    "whatsappCta": "Message on WhatsApp"
   },
   "contactForm": {
     "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
     "message": "Message",
+    "messagePlaceholder": "Tell me briefly about your project, timeline, or opportunity...",
     "sending": "Sending...",
-    "send": "Send Message",
-    "sent": "Message sent!"
-  },
-  "contactAnimation": {
-    "hover": "Hover over me!",
-    "message": "Hi, I'm Boo! 👻 Want to talk to the genius who brought me to (non)existence? Send a smoke signal, a WhatsApp, or even a little boo in the DMs! ✌🏾"
+    "send": "Send message",
+    "sent": "Message sent successfully. I'll get back to you soon!",
+    "errorGeneric": "Could not send right now. Please try again or reach out via direct email.",
+    "errors": {
+      "nameRequired": "Please enter your name (at least 2 characters).",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please write a message with at least 10 characters."
+    }
   },
   "footer": {
-    "allRightsReserved": "All rights reserved"
+    "allRightsReserved": "All rights reserved",
+    "builtWith": "Built with clean code and coffee."
   }
 }
