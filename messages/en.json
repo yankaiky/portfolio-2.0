@@ -5,122 +5,130 @@
     "closeMenu": "Close navigation menu",
     "toggleTheme": "Toggle light and dark theme",
     "selectLanguage": "Select language",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "openCommandPalette": "Open command palette"
   },
   "navbar": {
-    "hero": "Home",
     "projects": "Projects",
-    "stack": "Architecture",
-    "process": "Process",
+    "stack": "Tech Stack",
+    "process": "How I work",
     "contact": "Contact",
-    "cta": "Start a project"
+    "commandHint": "Search or jump"
+  },
+  "commandPalette": {
+    "placeholder": "Type a command or jump to...",
+    "empty": "No matching command.",
+    "groups": {
+      "navigation": "Navigation",
+      "actions": "Quick actions",
+      "links": "External links"
+    },
+    "items": {
+      "projects": "Jump to Projects",
+      "stack": "Jump to Tech Stack",
+      "process": "Jump to How I work",
+      "contact": "Jump to Contact",
+      "resume": "Download Resume (PDF)",
+      "copyEmail": "Copy email (yankaikys@gmail.com)",
+      "emailCopied": "Email copied!",
+      "toggleTheme": "Toggle Light / Dark theme",
+      "switchLang": "Switch language to Português"
+    },
+    "footerHint": "↑↓ navigate · Enter run · Esc close"
   },
   "hero": {
-    "availability": "Available for projects, consulting & SaaS products",
     "role": "Full Stack & Mobile Engineer",
-    "headline": "Web, Mobile & SaaS software built for production.",
-    "description": "I architect and ship complete products — from APIs and databases to web and mobile interfaces — with predictable code, real performance, and business focus.",
-    "primaryCta": "Start a project",
-    "resume": "Download resume",
-    "metrics": {
-      "platforms": "Web, iOS & Android",
-      "platformsLabel": "End-to-end delivery",
-      "architecture": "TypeScript · NestJS · Cloud",
-      "architectureLabel": "Scalable architecture",
-      "coffee": "Specialty Coffee",
-      "coffeeLabel": "Official fuel"
-    },
-    "workbench": {
-      "status": "production-ready",
-      "tabArchitecture": "architecture.ts",
-      "tabDelivery": "delivery.sh",
-      "tabProfile": "profile.json"
-    }
+    "location": "Brazil",
+    "headline": "I build web systems, mobile apps, and SaaS products.",
+    "description": "I'm Yan Kaiky. I work from database to interface - APIs with Node.js, NestJS, and Go, web apps in React and Next.js, and mobile apps in Flutter and React Native.",
+    "primaryCta": "Get in touch",
+    "resume": "Resume (PDF)",
+    "shortcutHint": "Press ⌘K for quick commands"
   },
   "projects": {
-    "eyebrow": "01 / Shipped Work",
-    "title": "Real products delivered end to end",
-    "subtitle": "Web applications, SaaS platforms, and mobile apps engineered for conversion, reliability, and scale.",
-    "viewProject": "Visit project",
+    "title": "Projects",
+    "subtitle": "Selected work shipped over the last few years across SaaS, mobile apps, and web.",
+    "viewProject": "Visit site",
+    "filters": {
+      "all": "All",
+      "web": "Web & SaaS",
+      "mobile": "Mobile"
+    },
     "items": {
       "widewebs": {
-        "category": "SaaS & Web",
-        "role": "Architecture & Front-end",
-        "description": "Corporate platform and technical showcase for Wide Webs, a software studio specializing in SaaS products, custom systems, and high-performance web apps."
+        "role": "Front-end",
+        "domain": "widewebs.com.br",
+        "description": "Company website for Wide Webs, a software studio focused on SaaS platforms and custom web applications."
       },
       "corretei": {
-        "category": "Mobile & AI",
-        "role": "Mobile & Infrastructure",
-        "description": "Real estate mobile app connecting property owners with local agencies in real time, powered by native AI features, Supabase, and Docker."
+        "role": "Mobile & Infra",
+        "domain": "corretei.net",
+        "description": "Real estate mobile app that connects property owners with local agencies in real time, built with React Native, Supabase, Docker, and native AI."
       },
       "boranegocios": {
-        "category": "Fintech & Mobile",
         "role": "Full Stack & Mobile",
-        "description": "Digital platform connecting users to regulated financial solutions with full traceability, built with Flutter, NestJS, Prisma ORM, and PostgreSQL."
+        "domain": "boranegocios.com.br",
+        "description": "Digital platform connecting users to regulated financial services. Built with Flutter on mobile and NestJS, Prisma ORM, PostgreSQL, and Bun on the backend."
       },
       "bistrocafe": {
-        "category": "Web & Conversion",
-        "role": "Design & Front-end Engineering",
-        "description": "High-impact culinary landing page built for restaurants and cafés to present their menu, identity, and reservations with fast load times."
+        "role": "Front-end",
+        "domain": "menuplacerestaurant.netlify.app",
+        "description": "Landing page for restaurants and cafés to present their menu, identity, and visit details with fast mobile loading."
       }
     }
   },
   "stack": {
-    "eyebrow": "02 / Architecture & Stack",
-    "title": "The right tools across every system layer",
-    "subtitle": "Hands-on ownership from client to infrastructure to keep design, engineering, and delivery aligned.",
+    "title": "Tech Stack",
+    "subtitle": "The tools I use day to day to build and maintain production software.",
+    "diagram": {
+      "client": "Client",
+      "clientSub": "Web & Mobile",
+      "api": "API",
+      "apiSub": "NestJS · Go · Node",
+      "data": "Data",
+      "dataSub": "Postgres · Redis",
+      "cloud": "Cloud",
+      "cloudSub": "Docker · AWS · CI"
+    },
     "layers": {
-      "frontend": {
-        "title": "Front-end",
-        "summary": "Responsive, accessible, fast interfaces built with strict TypeScript and sharp UX attention."
-      },
-      "backend": {
-        "title": "Back-end & Data",
-        "summary": "Secure APIs, relational and NoSQL data modeling, caching, and decoupled business rules."
-      },
-      "mobile": {
-        "title": "Mobile",
-        "summary": "Cross-platform iOS and Android apps with native feel and reliable continuous delivery."
-      },
-      "devops": {
-        "title": "DevOps & Cloud",
-        "summary": "Containers, CI/CD pipelines, observability, and stable environments ready to scale."
-      }
+      "frontend": "Front-end",
+      "backend": "Back-end & Data",
+      "mobile": "Mobile",
+      "devops": "Infra & DevOps"
     }
   },
   "process": {
-    "eyebrow": "03 / Engineering Process",
-    "title": "From initial scope to ongoing operation",
-    "subtitle": "A straightforward four-stage workflow designed to ship without rework and keep every milestone predictable.",
-    "coffeeNote": "coffee break",
+    "title": "How I work",
+    "subtitle": "Four straightforward steps I follow on greenfield projects and ongoing products.",
     "steps": {
       "planning": {
+        "stage": "spec",
         "title": "Planning",
-        "description": "Requirements discovery, technical scope, business priorities, and a realistic roadmap defined before writing the first line of code."
+        "description": "We define the problem, real scope, and timeline before opening the editor. No vague promises or unnecessary features."
       },
       "validation": {
+        "stage": "validate",
         "title": "Validation",
-        "description": "Prototyping, critical flow validation, and data modeling to catch technical risks and align expectations early."
+        "description": "I validate critical flows, API contracts, and data modeling early to avoid surprises midway through development."
       },
       "execution": {
+        "stage": "build",
         "title": "Execution",
-        "description": "Iterative engineering with frequent builds, clean code, performance reviews, and direct communication at every milestone."
+        "description": "Short delivery cycles with readable code, steady reviews, and coffee on the desk - you see working software every step of the way."
       },
       "maintenance": {
+        "stage": "deploy",
         "title": "Maintenance",
-        "description": "Production monitoring, fine-tuning, security updates, and continuous improvements as the product grows."
+        "description": "After launch, I stay close to logs, performance, fixes, and new iterations as the product grows."
       }
     }
   },
   "contact": {
-    "eyebrow": "04 / Contact",
-    "title": "Let's build your next product",
-    "subtitle": "Have a web, mobile, or SaaS project in mind — or an engineering role to discuss? Send a direct message or reach out below.",
-    "directChannels": "Direct channels",
-    "copyEmail": "Copy email",
-    "emailCopied": "Email copied!",
-    "responseTime": "Typical reply within 24 business hours.",
-    "whatsappCta": "Message on WhatsApp"
+    "title": "Contact",
+    "subtitle": "Want to talk about a project, consulting, or an engineering role? Send a message here or write me directly.",
+    "copyEmail": "Copy",
+    "emailCopied": "Copied",
+    "whatsapp": "WhatsApp"
   },
   "contactForm": {
     "name": "Name",
@@ -128,19 +136,19 @@
     "email": "Email",
     "emailPlaceholder": "you@company.com",
     "message": "Message",
-    "messagePlaceholder": "Tell me briefly about your project, timeline, or opportunity...",
+    "messagePlaceholder": "Tell me about the project, timeline, or role...",
     "sending": "Sending...",
     "send": "Send message",
-    "sent": "Message sent successfully. I'll get back to you soon!",
-    "errorGeneric": "Could not send right now. Please try again or reach out via direct email.",
+    "sent": "Message sent. I'll reply soon.",
+    "errorGeneric": "Couldn't send right now. Try again or write directly to yankaikys@gmail.com.",
     "errors": {
-      "nameRequired": "Please enter your name (at least 2 characters).",
+      "nameRequired": "Please enter your name.",
       "emailInvalid": "Please enter a valid email address.",
-      "messageRequired": "Please write a message with at least 10 characters."
+      "messageRequired": "Please write at least 10 characters."
     }
   },
   "footer": {
     "allRightsReserved": "All rights reserved",
-    "builtWith": "Built with clean code and coffee."
+    "builtWith": "Clean code & coffee."
   }
 }

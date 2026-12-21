@@ -1,75 +1,102 @@
 "use client";
 
-import { EngineeringWorkbench, SocialMedias } from "@/components";
+import { Email, GitHub, LinkedIn, WhatsApp } from "@/icons";
+import { formatInTimeZone } from "date-fns-tz";
 import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const SOCIAL_LINKS = [
+  {
+    label: "GitHub",
+    href: "https://github.com/YanKaiky",
+    icon: <GitHub size="xs" className="h-3.5 w-3.5" />,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/yankaiky/",
+    icon: <LinkedIn size="xs" className="h-3.5 w-3.5" />,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/5547999556723?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto.",
+    icon: <WhatsApp size="xs" className="h-3.5 w-3.5" />,
+  },
+  {
+    label: "yankaikys@gmail.com",
+    href: "mailto:yankaikys@gmail.com",
+    icon: <Email size="xs" className="h-3.5 w-3.5" />,
+  },
+];
+
+const BRAZIL_TZ = "America/Sao_Paulo";
 
 export const Hero = () => {
   const t = useTranslations("hero");
+  const [brTime, setBrTime] = useState<string>("");
+
+  useEffect(() => {
+    const updateClock = () => {
+      setBrTime(formatInTimeZone(new Date(), BRAZIL_TZ, "HH:mm"));
+    };
+    updateClock();
+    const interval = setInterval(updateClock, 30_000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section
       id="hero"
-      className="relative border-b border-border/80 overflow-hidden"
+      className="relative border-b border-border/60 overflow-hidden"
     >
-      {/* Subtle architectural grid background */}
+      {/* Subtle ambient light behind portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-tech-grid opacity-35 dark:opacity-25 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_40%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 hero-ambient"
       />
 
-      <div className="container-page relative z-10 py-14 sm:py-20 lg:py-24">
+      <div className="container-page relative z-10 py-16 sm:py-24 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left editorial column */}
+          {/* Editorial copy column */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="lg:col-span-7 space-y-6"
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="lg:col-span-7 space-y-7"
           >
-            {/* Identity + availability */}
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2.5 rounded-lg sm:rounded-full border border-border bg-surface pl-1.5 pr-3.5 py-1.5 sm:py-1">
-                <div className="relative h-6 w-6 overflow-hidden rounded-full border border-border">
-                  <Image
-                    src="/me.png"
-                    alt="Yan Kaiky"
-                    fill
-                    sizes="24px"
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                <span className="text-xs font-medium text-foreground/90">
-                  {t("availability")}
-                </span>
-              </div>
+            {/* Live engineering metadata line */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+              <span className="text-foreground font-medium">Yan Kaiky</span>
+              <span aria-hidden="true" className="text-border">
+                /
+              </span>
+              <span className="text-primary">{t("role")}</span>
+              <span aria-hidden="true" className="text-border">
+                ·
+              </span>
+              <span>
+                {t("location")}
+                {brTime ? ` · ${brTime} BRT` : ""}
+              </span>
             </div>
 
-            {/* Role + Headline */}
-            <div className="space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary font-medium">
-                {t("role")}
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-foreground leading-[1.08]">
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-[-0.03em] text-foreground leading-[1.07]">
                 {t("headline")}
               </h1>
+              <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
+                {t("description")}
+              </p>
             </div>
 
-            {/* Description */}
-            <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
-              {t("description")}
-            </p>
-
-            {/* Primary & Secondary Actions */}
+            {/* Actions */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <Link
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-95 active:scale-[0.98] transition-all group"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-95 active:scale-[0.98] transition-all group shadow-sm"
               >
                 <span>{t("primaryCta")}</span>
                 <ArrowRight
@@ -81,56 +108,86 @@ export const Hero = () => {
               <a
                 href="/Yan Kaiky - Full-Stack Software Engineer - Currículo.pdf"
                 download="Yan Kaiky - Full-Stack Software Engineer - Currículo.pdf"
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-md border border-border bg-surface text-foreground text-sm font-medium hover:bg-secondary/70 hover:border-foreground/25 active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-md border border-border bg-surface/60 text-foreground text-sm font-medium hover:bg-secondary/70 hover:border-foreground/25 active:scale-[0.98] transition-all"
               >
-                <Download className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
                 <span>{t("resume")}</span>
               </a>
             </div>
 
-            {/* Social links */}
-            <div className="pt-2">
-              <SocialMedias />
+            {/* Plain text social row + subtle keyboard hint */}
+            <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-4">
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {SOCIAL_LINKS.map((item) => {
+                  const isMail = item.href.startsWith("mailto:");
+                  return (
+                    <li key={item.label}>
+                      <a
+                        href={item.href}
+                        target={isMail ? undefined : "_blank"}
+                        rel={isMail ? undefined : "noopener noreferrer"}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[32px] font-mono text-xs text-muted-foreground hover:text-foreground transition-colors group"
+                      >
+                        <span className="text-muted-foreground/80 group-hover:text-primary transition-colors">
+                          {item.icon}
+                        </span>
+                        <span>{item.label}</span>
+                        {!isMail && (
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 text-primary/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <p className="hidden xl:block font-mono text-[11px] text-muted-foreground/70">
+                {t("shortcutHint")}
+              </p>
             </div>
           </motion.div>
 
-          {/* Right interactive workbench */}
+          {/* Editorial portrait with technical corner ticks */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-            className="lg:col-span-5"
+            transition={{ duration: 0.45, delay: 0.06, ease: "easeOut" }}
+            className="lg:col-span-5 lg:justify-self-end w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]"
           >
-            <EngineeringWorkbench />
-          </motion.div>
-        </div>
+            <div className="relative p-2 rounded-lg border border-border/70 bg-surface/50">
+              {/* Precision corner markers */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t-2 border-l-2 border-primary rounded-tl-sm"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-px -right-px h-3 w-3 border-t-2 border-r-2 border-primary rounded-tr-sm"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 border-primary rounded-bl-sm"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-primary rounded-br-sm"
+              />
 
-        {/* Bottom engineering proof strip */}
-        <div className="mt-14 pt-8 border-t border-border/70 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div>
-            <p className="font-mono text-xs text-muted-foreground">
-              {t("metrics.platformsLabel")}
-            </p>
-            <p className="mt-1 text-sm font-semibold text-foreground">
-              {t("metrics.platforms")}
-            </p>
-          </div>
-          <div>
-            <p className="font-mono text-xs text-muted-foreground">
-              {t("metrics.architectureLabel")}
-            </p>
-            <p className="mt-1 text-sm font-semibold text-foreground">
-              {t("metrics.architecture")}
-            </p>
-          </div>
-          <div>
-            <p className="font-mono text-xs text-muted-foreground">
-              {t("metrics.coffeeLabel")}
-            </p>
-            <p className="mt-1 text-sm font-semibold text-foreground">
-              {t("metrics.coffee")}
-            </p>
-          </div>
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-[#080808]">
+                <Image
+                  src="/yan-portrait.webp"
+                  alt="Yan Kaiky"
+                  fill
+                  sizes="(max-width: 1024px) 340px, 360px"
+                  className="object-cover object-[50%_18%] scale-[1.12] transition-transform duration-500 ease-out hover:scale-[1.15]"
+                  priority
+                />
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

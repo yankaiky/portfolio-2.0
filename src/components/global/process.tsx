@@ -1,12 +1,5 @@
 "use client";
 
-import {
-  ClipboardCheck,
-  Coffee,
-  Compass,
-  Cpu,
-  ShieldCheck,
-} from "lucide-react";
 import { useTranslations } from "next-intl";
 
 export const Process = () => {
@@ -15,26 +8,25 @@ export const Process = () => {
   const steps = [
     {
       number: "01",
-      icon: Compass,
+      stage: t("steps.planning.stage"),
       title: t("steps.planning.title"),
       description: t("steps.planning.description"),
     },
     {
       number: "02",
-      icon: ClipboardCheck,
+      stage: t("steps.validation.stage"),
       title: t("steps.validation.title"),
       description: t("steps.validation.description"),
     },
     {
       number: "03",
-      icon: Cpu,
+      stage: t("steps.execution.stage"),
       title: t("steps.execution.title"),
       description: t("steps.execution.description"),
-      hasCoffee: true,
     },
     {
       number: "04",
-      icon: ShieldCheck,
+      stage: t("steps.maintenance.stage"),
       title: t("steps.maintenance.title"),
       description: t("steps.maintenance.description"),
     },
@@ -44,57 +36,56 @@ export const Process = () => {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="border-b border-border/80 py-20 sm:py-24 lg:py-28"
+      className="border-b border-border/60 py-20 sm:py-24"
     >
-      <div className="container-page space-y-12">
-        <div className="max-w-2xl space-y-3">
-          <p className="section-eyebrow">{t("eyebrow")}</p>
-          <h2 id="process-heading" className="section-heading">
-            {t("title")}
-          </h2>
-          <p className="text-base text-muted-foreground leading-relaxed">
-            {t("subtitle")}
-          </p>
-        </div>
+      <div className="container-page">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4 space-y-2 lg:sticky lg:top-24">
+            <h2 id="process-heading" className="section-heading">
+              {t("title")}
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              {t("subtitle")}
+            </p>
+          </div>
 
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step) => {
-            const Icon = step.icon;
-            return (
+          {/* Pipeline timeline */}
+          <ol className="lg:col-span-8 relative border-l border-border/80 ml-2 pl-7 space-y-8">
+            {steps.map((step) => (
               <li
                 key={step.number}
-                className="relative flex flex-col justify-between gap-6 rounded-lg border border-border bg-surface p-6 transition-colors duration-200 hover:border-foreground/25"
+                className="group relative rounded-lg border border-border/70 bg-surface/60 p-5 sm:p-6 transition-all duration-200 hover:border-primary/45 hover:bg-surface"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-primary">
+                {/* Commit / stage node on vertical rail */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[35px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-border bg-background transition-colors duration-200 group-hover:border-primary"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60 transition-colors duration-200 group-hover:bg-primary" />
+                </span>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs text-primary">
                       {step.number}
                     </span>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-secondary/60 text-foreground">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                    <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
                       {step.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {step.description}
-                    </p>
                   </div>
+
+                  <span className="rounded-sm border border-border/80 bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground group-hover:text-primary group-hover:border-primary/30 transition-colors">
+                    {step.stage}
+                  </span>
                 </div>
 
-                {step.hasCoffee && (
-                  <div className="pt-3 border-t border-border/70 flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-                    <Coffee className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                    <span>{t("coffeeNote")}</span>
-                  </div>
-                )}
+                <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                  {step.description}
+                </p>
               </li>
-            );
-          })}
-        </ol>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

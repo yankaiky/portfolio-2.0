@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Yan Kaiky — Full Stack Engineer",
+    name: "Yan Kaiky - Full Stack Engineer",
     short_name: "Yan Kaiky",
     description:
       "Portfólio de Yan Kaiky, Full Stack Engineer especializado em aplicações web, SaaS, APIs e soluções escaláveis.",

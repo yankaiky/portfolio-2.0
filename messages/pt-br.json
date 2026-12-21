@@ -5,122 +5,130 @@
     "closeMenu": "Fechar menu de navegação",
     "toggleTheme": "Alternar tema claro e escuro",
     "selectLanguage": "Selecionar idioma",
-    "backToTop": "Voltar ao topo"
+    "backToTop": "Voltar ao topo",
+    "openCommandPalette": "Abrir paleta de comandos"
   },
   "navbar": {
-    "hero": "Início",
     "projects": "Projetos",
-    "stack": "Arquitetura",
-    "process": "Processo",
+    "stack": "Tecnologias",
+    "process": "Como trabalho",
     "contact": "Contato",
-    "cta": "Iniciar projeto"
+    "commandHint": "Buscar ou navegar"
+  },
+  "commandPalette": {
+    "placeholder": "Digite um comando ou navegue...",
+    "empty": "Nenhum comando encontrado.",
+    "groups": {
+      "navigation": "Navegação",
+      "actions": "Ações rápidas",
+      "links": "Links externos"
+    },
+    "items": {
+      "projects": "Ir para Projetos",
+      "stack": "Ir para Tecnologias",
+      "process": "Ir para Como trabalho",
+      "contact": "Ir para Contato",
+      "resume": "Baixar Currículo (PDF)",
+      "copyEmail": "Copiar e-mail (yankaikys@gmail.com)",
+      "emailCopied": "E-mail copiado!",
+      "toggleTheme": "Alternar tema Claro / Escuro",
+      "switchLang": "Mudar idioma para English"
+    },
+    "footerHint": "↑↓ navegar · Enter executar · Esc fechar"
   },
   "hero": {
-    "availability": "Disponível para projetos, consultoria e produtos SaaS",
-    "role": "Full Stack & Mobile Engineer",
-    "headline": "Software Web, Mobile e SaaS construído para produção.",
-    "description": "Projeto e entrego aplicações completas — da arquitetura de APIs e banco de dados à interface web e mobile — com código previsível, performance real e foco no negócio.",
-    "primaryCta": "Iniciar um projeto",
-    "resume": "Baixar currículo",
-    "metrics": {
-      "platforms": "Web, iOS & Android",
-      "platformsLabel": "Entrega ponta a ponta",
-      "architecture": "TypeScript · NestJS · Cloud",
-      "architectureLabel": "Arquitetura escalável",
-      "coffee": "Specialty Coffee",
-      "coffeeLabel": "Combustível oficial"
-    },
-    "workbench": {
-      "status": "production-ready",
-      "tabArchitecture": "architecture.ts",
-      "tabDelivery": "delivery.sh",
-      "tabProfile": "profile.json"
-    }
+    "role": "Engenheiro Full Stack & Mobile",
+    "location": "Brasil",
+    "headline": "Construo sistemas web, apps mobile e produtos SaaS.",
+    "description": "Sou Yan Kaiky. Trabalho do banco de dados à interface - APIs em Node.js, NestJS e Go, aplicações web em React e Next.js, e apps em Flutter e React Native.",
+    "primaryCta": "Entrar em contato",
+    "resume": "Currículo (PDF)",
+    "shortcutHint": "Pressione ⌘K para navegação rápida"
   },
   "projects": {
-    "eyebrow": "01 / Projetos em Produção",
-    "title": "Produtos reais entregues ponta a ponta",
-    "subtitle": "Sistemas web, plataformas SaaS e aplicativos mobile desenvolvidos com foco em conversão, estabilidade e escala.",
-    "viewProject": "Acessar projeto",
+    "title": "Projetos",
+    "subtitle": "Alguns trabalhos publicados nos últimos anos, entre produtos SaaS, apps mobile e sites.",
+    "viewProject": "Abrir site",
+    "filters": {
+      "all": "Todos",
+      "web": "Web & SaaS",
+      "mobile": "Mobile"
+    },
     "items": {
       "widewebs": {
-        "category": "SaaS & Web",
-        "role": "Arquitetura & Front-end",
-        "description": "Site institucional e vitrine técnica da Wide Webs, empresa focada em plataformas SaaS, sistemas sob medida e produtos digitais de alta performance."
+        "role": "Front-end",
+        "domain": "widewebs.com.br",
+        "description": "Site institucional da Wide Webs, empresa focada no desenvolvimento de plataformas SaaS e sistemas sob medida."
       },
       "corretei": {
-        "category": "Mobile & IA",
-        "role": "Mobile & Infraestrutura",
-        "description": "Aplicativo para venda e locação de imóveis que conecta proprietários a imobiliárias da região em tempo real, com IA nativa e backend em Supabase + Docker."
+        "role": "Mobile & Infra",
+        "domain": "corretei.net",
+        "description": "Aplicativo para vender ou alugar imóveis que conecta proprietários às imobiliárias da região em tempo real, usando React Native, Supabase, Docker e IA nativa."
       },
       "boranegocios": {
-        "category": "Fintech & Mobile",
         "role": "Full Stack & Mobile",
-        "description": "Plataforma digital que conecta usuários a operações financeiras reguladas com rastreabilidade, construída em Flutter, NestJS, Prisma ORM e PostgreSQL."
+        "domain": "boranegocios.com.br",
+        "description": "Plataforma digital que conecta usuários a soluções financeiras reguladas. Construída com Flutter no app e NestJS, Prisma ORM, PostgreSQL e Bun no servidor."
       },
       "bistrocafe": {
-        "category": "Web & Conversão",
-        "role": "Design & Engenharia Front-end",
-        "description": "Landing page de alto impacto para gastronomia, projetada para restaurantes e cafés apresentarem cardápio, identidade e reservas com carregamento rápido."
+        "role": "Front-end",
+        "domain": "menuplacerestaurant.netlify.app",
+        "description": "Landing page para restaurantes e cafés apresentarem cardápio, identidade e informações de visita com foco em leitura rápida no celular."
       }
     }
   },
   "stack": {
-    "eyebrow": "02 / Arquitetura & Stack",
-    "title": "Ferramentas certas em cada camada do sistema",
-    "subtitle": "Domínio prático do cliente ao servidor para reduzir atrito entre design, engenharia e infraestrutura.",
+    "title": "Tecnologias",
+    "subtitle": "O que uso no dia a dia para tirar sistemas do papel e manter em produção.",
+    "diagram": {
+      "client": "Client",
+      "clientSub": "Web & Mobile",
+      "api": "API",
+      "apiSub": "NestJS · Go · Node",
+      "data": "Data",
+      "dataSub": "Postgres · Redis",
+      "cloud": "Cloud",
+      "cloudSub": "Docker · AWS · CI"
+    },
     "layers": {
-      "frontend": {
-        "title": "Front-end",
-        "summary": "Interfaces responsivas, acessíveis e rápidas com tipagem estrita e foco em experiência do usuário."
-      },
-      "backend": {
-        "title": "Back-end & Dados",
-        "summary": "APIs seguras, modelagem relacional/NoSQL, filas, cache e regras de negócio desacopladas."
-      },
-      "mobile": {
-        "title": "Mobile",
-        "summary": "Apps nativos multiplataforma para iOS e Android com experiência fluida e integração contínua."
-      },
-      "devops": {
-        "title": "DevOps & Cloud",
-        "summary": "Containers, automação de deploy, observabilidade e ambientes estáveis prontos para escalar."
-      }
+      "frontend": "Front-end",
+      "backend": "Back-end & Dados",
+      "mobile": "Mobile",
+      "devops": "Infra & DevOps"
     }
   },
   "process": {
-    "eyebrow": "03 / Processo de Engenharia",
-    "title": "Do escopo inicial à operação contínua",
-    "subtitle": "Um fluxo objetivo em quatro etapas para tirar ideias do papel sem retrabalho e com entregas previsíveis.",
-    "coffeeNote": "pausa pro café",
+    "title": "Como trabalho",
+    "subtitle": "Quatro etapas simples que sigo em projetos novos ou evolução de produtos existentes.",
     "steps": {
       "planning": {
+        "stage": "spec",
         "title": "Planejamento",
-        "description": "Levantamento de requisitos, definição de escopo técnico, prioridades de negócio e cronograma realista antes de escrever a primeira linha de código."
+        "description": "Definimos o problema, o escopo real e o cronograma antes de abrir o editor. Sem promessas vagas nem funcionalidade sobrando."
       },
       "validation": {
+        "stage": "validate",
         "title": "Validação",
-        "description": "Prototipação, validação de fluxos críticos e arquitetura de dados para eliminar riscos técnicos e alinhar expectativas cedo."
+        "description": "Testo fluxos críticos, contratos de API e modelagem de dados cedo para evitar surpresas no meio do desenvolvimento."
       },
       "execution": {
+        "stage": "build",
         "title": "Execução",
-        "description": "Desenvolvimento iterativo com entregas frequentes, código limpo, revisão de performance e comunicação direta em cada marco."
+        "description": "Entrego em ciclos curtos com código legível, revisão constante e café passado na mesa - você acompanha o sistema funcionando de verdade."
       },
       "maintenance": {
+        "stage": "deploy",
         "title": "Manutenção",
-        "description": "Monitoramento em produção, ajustes finos, atualizações de segurança e evolução contínua acompanhando o crescimento do produto."
+        "description": "Depois do deploy, acompanho logs, performance, correções e novas demandas conforme o produto ganha usuários."
       }
     }
   },
   "contact": {
-    "eyebrow": "04 / Contato",
-    "title": "Vamos tirar seu próximo produto do papel",
-    "subtitle": "Tem um projeto web, mobile ou SaaS em mente — ou uma vaga de engenharia? Envie uma mensagem direta ou chame nos canais abaixo.",
-    "directChannels": "Canais diretos",
-    "copyEmail": "Copiar e-mail",
-    "emailCopied": "E-mail copiado!",
-    "responseTime": "Resposta habitual em até 24h úteis.",
-    "whatsappCta": "Chamar no WhatsApp"
+    "title": "Contato",
+    "subtitle": "Quer conversar sobre um projeto, consultoria ou vaga de engenharia? Me mande uma mensagem por aqui ou direto no e-mail.",
+    "copyEmail": "Copiar",
+    "emailCopied": "Copiado",
+    "whatsapp": "WhatsApp"
   },
   "contactForm": {
     "name": "Nome",
@@ -128,19 +136,19 @@
     "email": "E-mail",
     "emailPlaceholder": "voce@empresa.com",
     "message": "Mensagem",
-    "messagePlaceholder": "Conte brevemente sobre o projeto, prazo ou oportunidade...",
+    "messagePlaceholder": "Conte sobre o projeto, prazo ou oportunidade...",
     "sending": "Enviando...",
     "send": "Enviar mensagem",
-    "sent": "Mensagem enviada com sucesso. Retorno em breve!",
-    "errorGeneric": "Não foi possível enviar agora. Tente novamente ou use o e-mail direto.",
+    "sent": "Mensagem enviada. Respondo em breve.",
+    "errorGeneric": "Não foi possível enviar agora. Tente novamente ou escreva direto para yankaikys@gmail.com.",
     "errors": {
-      "nameRequired": "Informe seu nome (mínimo 2 caracteres).",
-      "emailInvalid": "Informe um endereço de e-mail válido.",
+      "nameRequired": "Informe seu nome.",
+      "emailInvalid": "Informe um e-mail válido.",
       "messageRequired": "Escreva uma mensagem com pelo menos 10 caracteres."
     }
   },
   "footer": {
     "allRightsReserved": "Todos os direitos reservados",
-    "builtWith": "Feito com código limpo e café."
+    "builtWith": "Código limpo e café."
   }
 }

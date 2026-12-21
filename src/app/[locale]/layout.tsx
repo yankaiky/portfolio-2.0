@@ -39,7 +39,7 @@ export async function generateMetadata({
 
   return {
     title: {
-      default: "Yan Kaiky — Full Stack & Mobile Engineer",
+      default: "Yan Kaiky - Full Stack & Mobile Engineer",
       template: "%s | Yan Kaiky",
     },
     description,
@@ -78,20 +78,20 @@ export async function generateMetadata({
       locale,
       url: "https://yankaiky.dev",
       siteName: "Yan Kaiky",
-      title: "Yan Kaiky — Full Stack & Mobile Engineer",
+      title: "Yan Kaiky - Full Stack & Mobile Engineer",
       description,
       images: [
         {
           url: "/og-image.png",
           width: 800,
           height: 600,
-          alt: "Yan Kaiky — Full Stack & Mobile Engineer",
+          alt: "Yan Kaiky - Full Stack & Mobile Engineer",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Yan Kaiky — Full Stack & Mobile Engineer",
+      title: "Yan Kaiky - Full Stack & Mobile Engineer",
       description,
       images: ["/og-image.png"],
     },

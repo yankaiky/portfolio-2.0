@@ -17,7 +17,6 @@ export const PopoverMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const links = [
-    { href: "#hero", label: t("hero") },
     { href: "#projects", label: t("projects") },
     { href: "#stack", label: t("stack") },
     { href: "#process", label: t("process") },

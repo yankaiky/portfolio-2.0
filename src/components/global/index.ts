@@ -1,6 +1,6 @@
+export * from "./command-palette";
 export * from "./contact";
 export * from "./contact.form";
-export * from "./engineering-workbench";
 export * from "./footer";
 export * from "./hard.skills";
 export * from "./hero";
@@ -10,6 +10,7 @@ export * from "./popover.menu";
 export * from "./process";
 export * from "./project.card";
 export * from "./projects";
+export * from "./scroll-progress";
 export * from "./social.media.button";
 export * from "./social.medias";
 export * from "./stack";

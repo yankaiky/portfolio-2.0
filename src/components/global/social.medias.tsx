@@ -14,7 +14,7 @@ export const SocialMedias: FC<ISocialMediasProps> = ({
 }) => {
   const socialMedias = [
     {
-      href: "https://github.com/YanKaiky",
+      href: "https://github.com/yankaiky",
       icon: <GitHub size="xs" />,
       label: "GitHub",
     },

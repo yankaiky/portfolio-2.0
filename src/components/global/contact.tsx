@@ -1,7 +1,8 @@
 "use client";
 
-import { ContactForm, SocialMedias } from "@/components";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ContactForm } from "@/components";
+import { Email, GitHub, LinkedIn, WhatsApp } from "@/icons";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -27,69 +28,118 @@ export const Contact = () => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-20 sm:py-24 lg:py-28 bg-secondary/20"
+      className="py-20 sm:py-24"
     >
       <div className="container-page">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left info & direct channels */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-3">
-              <p className="section-eyebrow">{t("eyebrow")}</p>
+          {/* Left direct contact info */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-2">
               <h2 id="contact-heading" className="section-heading">
                 {t("title")}
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 {t("subtitle")}
               </p>
             </div>
 
-            <div className="space-y-3 rounded-lg border border-border bg-surface p-5">
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                {t("directChannels")}
-              </p>
-
-              <div className="flex flex-col gap-2.5">
+            <ul className="divide-y divide-border/60 border-t border-b border-border/60">
+              <li className="flex items-center justify-between gap-3 py-3 group">
+                <a
+                  href={`mailto:${DIRECT_EMAIL}`}
+                  className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-sm text-foreground hover:text-primary transition-colors truncate"
+                >
+                  <Email
+                    size="xs"
+                    className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors"
+                  />
+                  <span className="truncate">{DIRECT_EMAIL}</span>
+                </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="flex items-center justify-between gap-3 w-full min-h-[44px] rounded-md border border-border bg-background px-3.5 py-2 text-left text-sm font-mono text-foreground hover:border-foreground/30 transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 rounded-md font-mono text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors shrink-0"
                 >
-                  <span className="inline-flex items-center gap-2.5 truncate">
-                    <Mail className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-                    <span className="truncate">{DIRECT_EMAIL}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground shrink-0">
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                        <span className="text-primary">{t("emailCopied")}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span className="sr-only sm:not-sr-only">{t("copyEmail")}</span>
-                      </>
-                    )}
-                  </span>
+                  {copied ? (
+                    <>
+                      <Check
+                        className="h-3.5 w-3.5 text-primary"
+                        aria-hidden="true"
+                      />
+                      <span className="text-primary">{t("emailCopied")}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t("copyEmail")}</span>
+                    </>
+                  )}
                 </button>
+              </li>
 
+              <li>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 w-full min-h-[44px] rounded-md border border-border bg-background px-3.5 py-2 text-sm font-medium text-foreground hover:border-foreground/30 transition-colors"
+                  className="flex items-center justify-between min-h-[44px] py-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
                 >
-                  <span>{t("whatsappCta")}</span>
-                  <ArrowUpRight className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2.5">
+                    <WhatsApp
+                      size="xs"
+                      className="h-4 w-4 text-muted-foreground/80 group-hover:text-primary transition-colors"
+                    />
+                    <span>{t("whatsapp")}</span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-primary"
+                    aria-hidden="true"
+                  />
                 </a>
-              </div>
+              </li>
 
-              <p className="pt-1 font-mono text-xs text-muted-foreground">
-                {t("responseTime")}
-              </p>
-            </div>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/yankaiky/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between min-h-[44px] py-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <LinkedIn
+                      size="xs"
+                      className="h-4 w-4 text-muted-foreground/80 group-hover:text-primary transition-colors"
+                    />
+                    <span>LinkedIn</span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-primary"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
 
-            <SocialMedias />
+              <li>
+                <a
+                  href="https://github.com/yankaiky"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between min-h-[44px] py-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <GitHub
+                      size="xs"
+                      className="h-4 w-4 text-muted-foreground/80 group-hover:text-primary transition-colors"
+                    />
+                    <span>GitHub</span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-primary"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            </ul>
           </div>
 
           {/* Right form */}
