@@ -12,4 +12,7 @@
     "enabled": true,
   },
   "previews": {},
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "yankaiky.com.br,www.yankaiky.com.br",
+  },
 }
