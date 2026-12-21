@@ -18,6 +18,7 @@ interface TurnstileVerifyResponse {
   success: boolean;
   action?: string;
   hostname?: string;
+  "error-codes"?: string[];
 }
 
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
@@ -57,20 +58,32 @@ async function verifyTurnstile(
   const expectedHostnames = new Set(
     (process.env.TURNSTILE_HOSTNAMES ?? "")
       .split(",")
-      .map((h) => h.trim())
+      .map((h) =>
+        h
+          .trim()
+          .replace(/^https?:\/\//i, "")
+          .replace(/\/.*$/, "")
+          .toLowerCase(),
+      )
       .filter(Boolean),
   );
 
   // In production, Turnstile verification must fail closed if misconfigured.
   if (!secret) {
-    return process.env.NODE_ENV !== "production";
+    if (process.env.NODE_ENV === "production") {
+      console.error("[contact] Turnstile failed: TURNSTILE_SECRET is missing");
+      return false;
+    }
+    return true;
   }
 
-  if (
-    token.length === 0 ||
-    token.length > 2048 ||
-    expectedHostnames.size === 0
-  ) {
+  if (expectedHostnames.size === 0) {
+    console.error("[contact] Turnstile failed: TURNSTILE_HOSTNAMES is empty");
+    return false;
+  }
+
+  if (token.length === 0 || token.length > 2048) {
+    console.error("[contact] Turnstile failed: invalid token length");
     return false;
   }
 
@@ -93,16 +106,37 @@ async function verifyTurnstile(
       },
     );
 
-    if (!res.ok) return false;
+    if (!res.ok) {
+      console.error(`[contact] Turnstile siteverify HTTP ${res.status}`);
+      return false;
+    }
 
     const result = (await res.json()) as TurnstileVerifyResponse;
-    return (
-      result.success === true &&
-      result.action === EXPECTED_TURNSTILE_ACTION &&
-      typeof result.hostname === "string" &&
-      expectedHostnames.has(result.hostname)
-    );
-  } catch {
+    const hostname = result.hostname?.toLowerCase() ?? "";
+
+    if (!result.success) {
+      console.error(
+        "[contact] Turnstile rejected:",
+        result["error-codes"] ?? [],
+      );
+      return false;
+    }
+
+    if (result.action !== EXPECTED_TURNSTILE_ACTION) {
+      console.error(
+        `[contact] Turnstile action mismatch: got "${result.action ?? ""}"`,
+      );
+      return false;
+    }
+
+    if (!expectedHostnames.has(hostname)) {
+      console.error(`[contact] Turnstile hostname mismatch: got "${hostname}"`);
+      return false;
+    }
+
+    return true;
+  } catch (err) {
+    console.error("[contact] Turnstile fetch error:", err);
     return false;
   }
 }
