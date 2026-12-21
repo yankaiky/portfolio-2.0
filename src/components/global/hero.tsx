@@ -1,131 +1,194 @@
 "use client";
 
-import {
-  BackgroundDots,
-  Button,
-  RainingLetters,
-  SocialMedias,
-  SpeechBubble,
-} from "@/components";
+import { Email, GitHub, LinkedIn, WhatsApp } from "@/icons";
+import { formatInTimeZone } from "date-fns-tz";
 import { motion } from "framer-motion";
-import { FileUser } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const SOCIAL_LINKS = [
+  {
+    label: "GitHub",
+    href: "https://github.com/YanKaiky",
+    icon: <GitHub size="xs" className="h-3.5 w-3.5" />,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/yankaiky/",
+    icon: <LinkedIn size="xs" className="h-3.5 w-3.5" />,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/5547999556723?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto.",
+    icon: <WhatsApp size="xs" className="h-3.5 w-3.5" />,
+  },
+  {
+    label: "yankaikys@gmail.com",
+    href: "mailto:yankaikys@gmail.com",
+    icon: <Email size="xs" className="h-3.5 w-3.5" />,
+  },
+];
+
+const BRAZIL_TZ = "America/Sao_Paulo";
 
 export const Hero = () => {
   const t = useTranslations("hero");
+  const [brTime, setBrTime] = useState<string>("");
+
+  useEffect(() => {
+    const updateClock = () => {
+      setBrTime(formatInTimeZone(new Date(), BRAZIL_TZ, "HH:mm"));
+    };
+    updateClock();
+    const interval = setInterval(updateClock, 30_000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100vh-76px)] py-12 md:py-24 lg:py-32 flex flex-col items-center justify-center space-y-12 text-center"
+      className="relative border-b border-border/60 overflow-hidden"
     >
-      {/* only md screen size */}
-      <RainingLetters />
+      {/* Subtle ambient light behind portrait */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hero-ambient"
+      />
 
-      {/* sm or smaller screen size only */}
-      <BackgroundDots hero />
-
-      <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center space-y-8 space-x-8 text-center w-full">
-        {/* Glow effect */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-primary/20 rounded-full blur-[80px] md:blur-[100px] -z-10 pointer-events-none" />
-
-        <div className="mx-auto px-6 space-y-8 max-w-5xl">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-extrabold mb-6 tracking-tight drop-shadow-sm"
-            >
-              Yan Kaiky
-            </motion.h1>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-2xl md:text-4xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 mb-8"
-            >
-              Full Stack & Mobile Engineer
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="text-muted-foreground text-lg md:text-2xl mb-10 max-w-2xl mx-auto leading-relaxed"
-            >
-              {t("description")}
-            </motion.p>
-          </div>
-
-          <SocialMedias hero />
-
+      <div className="container-page relative z-10 py-16 sm:py-24 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Editorial copy column */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
-            className="mx-auto px-6 flex flex-col sm:flex-row gap-4 justify-center items-center"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="lg:col-span-7 space-y-7"
           >
-            <Button
-              asChild
-              size="lg"
-              className="w-full sm:w-auto text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 shadow-lg hover:shadow-emerald-500/25 group"
-            >
+            {/* Live engineering metadata line */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+              <span className="text-foreground font-medium">Yan Kaiky</span>
+              <span aria-hidden="true" className="text-border">
+                /
+              </span>
+              <span className="text-primary">{t("role")}</span>
+              <span aria-hidden="true" className="text-border">
+                ·
+              </span>
+              <span>
+                {t("location")}
+                {brTime ? ` · ${brTime} BRT` : ""}
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-[-0.03em] text-foreground leading-[1.07]">
+                {t("headline")}
+              </h1>
+              <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
+                {t("description")}
+              </p>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <Link
                 href="#contact"
-                className="font-semibold flex items-center space-x-2"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-95 active:scale-[0.98] transition-all group shadow-sm"
               >
-                <span>{t("contact")}</span>
-                <div className="group-hover:translate-x-1 transition-transform duration-300">
-                  <span className="sr-only">Go to contact</span>→
-                </div>
+                <span>{t("primaryCta")}</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
-            </Button>
 
-            <a
-              href="/Yan Kaiky - Full-Stack Software Engineer - Currículo.pdf"
-              download="Yan Kaiky - Full-Stack Software Engineer - Currículo.pdf"
-              className="w-full sm:w-auto"
-            >
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full border-2 border-emerald-500/50 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition-all duration-300 group"
+              <a
+                href="/Yan Kaiky - Full-Stack Software Engineer - Currículo.pdf"
+                download="Yan Kaiky - Full-Stack Software Engineer - Currículo.pdf"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-md border border-border bg-surface/60 text-foreground text-sm font-medium hover:bg-secondary/70 hover:border-foreground/25 active:scale-[0.98] transition-all"
               >
-                {t("resume")}
-                <FileUser className="ml-2 h-5 w-5 group-hover:-translate-y-1 transition-transform duration-300" />
-              </Button>
-            </a>
+                <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
+                <span>{t("resume")}</span>
+              </a>
+            </div>
+
+            {/* Plain text social row + subtle keyboard hint */}
+            <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-4">
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {SOCIAL_LINKS.map((item) => {
+                  const isMail = item.href.startsWith("mailto:");
+                  return (
+                    <li key={item.label}>
+                      <a
+                        href={item.href}
+                        target={isMail ? undefined : "_blank"}
+                        rel={isMail ? undefined : "noopener noreferrer"}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[32px] font-mono text-xs text-muted-foreground hover:text-foreground transition-colors group"
+                      >
+                        <span className="text-muted-foreground/80 group-hover:text-primary transition-colors">
+                          {item.icon}
+                        </span>
+                        <span>{item.label}</span>
+                        {!isMail && (
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 text-primary/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <p className="hidden xl:block font-mono text-[11px] text-muted-foreground/70">
+                {t("shortcutHint")}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Editorial portrait with technical corner ticks */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.06, ease: "easeOut" }}
+            className="lg:col-span-5 lg:justify-self-end w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]"
+          >
+            <div className="relative p-2 rounded-lg border border-border/70 bg-surface/50">
+              {/* Precision corner markers */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t-2 border-l-2 border-primary rounded-tl-sm"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-px -right-px h-3 w-3 border-t-2 border-r-2 border-primary rounded-tr-sm"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 border-primary rounded-bl-sm"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-primary rounded-br-sm"
+              />
+
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-[#080808]">
+                <Image
+                  src="/yan-portrait.webp"
+                  alt="Yan Kaiky"
+                  fill
+                  sizes="(max-width: 1024px) 340px, 360px"
+                  className="object-cover object-[50%_18%] scale-[1.12] transition-transform duration-500 ease-out hover:scale-[1.15]"
+                  priority
+                />
+              </div>
+            </div>
           </motion.div>
         </div>
-
-        <SpeechBubble
-          message={t("developerCoffee")}
-          trigger={
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="hidden lg:block relative"
-            >
-              {/* Image Glow */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-teal-500/20 rounded-full blur-[80px] -z-10" />
-              <p className="text-xs text-muted-foreground mb-2 absolute -top-6 left-1/2 -translate-x-1/2 w-full">
-                {t("developer")}
-              </p>
-              <Image
-                src="/developer.svg"
-                alt="Hero"
-                width={400}
-                height={400}
-                className="drop-shadow-2xl"
-              />
-            </motion.div>
-          }
-        />
       </div>
     </section>
   );

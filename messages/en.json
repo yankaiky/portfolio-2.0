@@ -1,59 +1,156 @@
 {
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "toggleTheme": "Toggle light and dark theme",
+    "selectLanguage": "Select language",
+    "backToTop": "Back to top",
+    "openCommandPalette": "Open command palette"
+  },
   "navbar": {
-    "hero": "Hero",
     "projects": "Projects",
-    "stack": "Stack",
-    "process": "Process",
-    "contact": "Contact"
+    "stack": "Tech Stack",
+    "process": "How I work",
+    "contact": "Contact",
+    "commandHint": "Search or jump"
+  },
+  "commandPalette": {
+    "placeholder": "Type a command or jump to...",
+    "empty": "No matching command.",
+    "groups": {
+      "navigation": "Navigation",
+      "actions": "Quick actions",
+      "links": "External links"
+    },
+    "items": {
+      "projects": "Jump to Projects",
+      "stack": "Jump to Tech Stack",
+      "process": "Jump to How I work",
+      "contact": "Jump to Contact",
+      "resume": "Download Resume (PDF)",
+      "copyEmail": "Copy email (yankaikys@gmail.com)",
+      "emailCopied": "Email copied!",
+      "toggleTheme": "Toggle Light / Dark theme",
+      "switchLang": "Switch language to Portuguese"
+    },
+    "footerHint": "↑↓ navigate · Enter run · Esc close"
   },
   "hero": {
-    "description": "Turning ideas into innovative digital experiences with cutting-edge technologies. Specialized in creating intuitive and elegant solutions for complex challenges. And, of course, a big coffee enthusiast!",
-    "developer": "Come closer! ☕",
-    "developerCoffee": "Since you're already here, how about another coffee? ☕️",
-    "resume": "Resume",
-    "contact": "Contact"
+    "role": "Full Stack & Mobile Engineer",
+    "location": "Brazil",
+    "headline": "I build web systems, mobile apps, and SaaS products.",
+    "description": "I'm Yan Kaiky. I work from database to interface - APIs with Node.js, NestJS, and Go, web apps in Vite and Next.js, and mobile apps in Flutter and React Native.",
+    "primaryCta": "Get in touch",
+    "resume": "Resume (PDF)",
+    "shortcutHint": "Press ⌘K for quick commands"
   },
   "projects": {
     "title": "Projects",
-    "firstProject": "Wide Webs is a technology company specializing in SaaS platforms, custom software, and innovative digital solutions.",
-    "secondProject": "The fastest way to sell or rent your property. You register the property and instantly connect with real estate agencies in your region.",
-    "thirdProject": "Bora Negócios is a digital platform that connects users to regulated financial solutions, with complete security, transparency, and professional support.",
-    "fourthProject": "A sleek and modern landing page, perfect for establishments that don't yet have a website and want to highlight their culinary identity online."
-  },
-  "projectCard": {
-    "view": "Website",
-    "gitHubView": "GitHub"
+    "subtitle": "Selected work shipped over the last few years across SaaS, mobile apps, and web.",
+    "viewProject": "Visit site",
+    "filters": {
+      "all": "All",
+      "web": "Web & SaaS",
+      "mobile": "Mobile"
+    },
+    "items": {
+      "widewebs": {
+        "role": "Front-end",
+        "domain": "widewebs.com.br",
+        "description": "Company website for Wide Webs, a software studio focused on SaaS platforms and custom web applications."
+      },
+      "corretei": {
+        "role": "Mobile & Infra",
+        "domain": "corretei.net",
+        "description": "Real estate mobile app that connects property owners with local agencies in real time, built with React Native, Supabase, Docker, and native AI."
+      },
+      "boranegocios": {
+        "role": "Full Stack & Mobile",
+        "domain": "boranegocios.com.br",
+        "description": "Digital platform connecting users to regulated financial services. Built with Flutter on mobile and NestJS, Prisma ORM, PostgreSQL, and Bun on the backend."
+      },
+      "bistrocafe": {
+        "role": "Front-end",
+        "domain": "menuplacerestaurant.netlify.app",
+        "description": "Landing page for restaurants and cafés to present their menu, identity, and visit details with fast mobile loading."
+      }
+    }
   },
   "stack": {
-    "title": "Tech Stack"
+    "title": "Tech Stack",
+    "subtitle": "The tools I use day to day to build and maintain production software.",
+    "diagram": {
+      "client": "Client",
+      "clientSub": "Web & Mobile",
+      "api": "API",
+      "apiSub": "NestJS · Go · Node",
+      "data": "Data",
+      "dataSub": "Postgres · Redis",
+      "cloud": "Cloud",
+      "cloudSub": "Docker · AWS · CI"
+    },
+    "layers": {
+      "frontend": "Front-end",
+      "backend": "Back-end & Data",
+      "mobile": "Mobile",
+      "devops": "Infra & DevOps"
+    }
   },
   "process": {
-    "title": "Process",
-    "title1": "Planning",
-    "description1": "Initial phase where objectives, strategies, resources, and timelines are defined, creating a clear roadmap to achieve the desired results.",
-    "title2": "Validation",
-    "description2": "Testing and adjustment phase to confirm the feasibility of the plan, ensuring that expectations and outcomes are realistic and achievable.",
-    "title3": "Execution",
-    "description3": "Phase of putting the plan into action, coordinating resources, and tasks to turn ideas into tangible results.",
-    "descriptionCoffee": "Time for a coffee break! ☕️",
-    "title4": "Maintenance",
-    "description4": "Ongoing phase of monitoring, correction, and improvement, ensuring that what has been implemented operates efficiently, safely, and in alignment with the initial goals."
+    "title": "How I work",
+    "subtitle": "Four straightforward steps I follow on greenfield projects and ongoing products.",
+    "steps": {
+      "planning": {
+        "stage": "spec",
+        "title": "Planning",
+        "description": "We define the problem, real scope, and timeline before opening the editor. No vague promises or unnecessary features."
+      },
+      "validation": {
+        "stage": "validate",
+        "title": "Validation",
+        "description": "I validate critical flows, API contracts, and data modeling early to avoid surprises midway through development."
+      },
+      "execution": {
+        "stage": "build",
+        "title": "Execution",
+        "description": "Short delivery cycles with readable code, steady reviews, and coffee on the desk - you see working software every step of the way."
+      },
+      "maintenance": {
+        "stage": "deploy",
+        "title": "Maintenance",
+        "description": "After launch, I stay close to logs, performance, fixes, and new iterations as the product grows."
+      }
+    }
   },
   "contact": {
-    "title": "Get in Touch"
+    "title": "Contact",
+    "subtitle": "Want to talk about a project, consulting, or an engineering role? Send a message here or write me directly.",
+    "copyEmail": "Copy",
+    "emailCopied": "Copied",
+    "whatsapp": "WhatsApp"
   },
   "contactForm": {
     "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
     "message": "Message",
+    "messagePlaceholder": "Tell me about the project, timeline, or role...",
     "sending": "Sending...",
-    "send": "Send Message",
-    "sent": "Message sent!"
-  },
-  "contactAnimation": {
-    "hover": "Hover over me!",
-    "message": "Hi, I'm Boo! 👻 Want to talk to the genius who brought me to (non)existence? Send a smoke signal, a WhatsApp, or even a little boo in the DMs! ✌🏾"
+    "send": "Send message",
+    "sent": "Message sent. I'll reply soon.",
+    "errorGeneric": "Couldn't send right now. Try again or write directly to yankaikys@gmail.com.",
+    "errorRateLimited": "Too many attempts. Please wait a few minutes or email yankaikys@gmail.com directly.",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please write at least 10 characters.",
+      "turnstileRequired": "Please complete the security check before sending."
+    }
   },
   "footer": {
-    "allRightsReserved": "All rights reserved"
+    "allRightsReserved": "All rights reserved",
+    "builtWith": "Clean code & coffee."
   }
 }

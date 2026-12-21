@@ -1,59 +1,156 @@
 {
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo principal",
+    "openMenu": "Abrir menu de navegação",
+    "closeMenu": "Fechar menu de navegação",
+    "toggleTheme": "Alternar tema claro e escuro",
+    "selectLanguage": "Selecionar idioma",
+    "backToTop": "Voltar ao topo",
+    "openCommandPalette": "Abrir paleta de comandos"
+  },
   "navbar": {
-    "hero": "Hero",
     "projects": "Projetos",
     "stack": "Tecnologias",
-    "process": "Processo",
-    "contact": "Contato"
+    "process": "Como trabalho",
+    "contact": "Contato",
+    "commandHint": "Buscar ou navegar"
+  },
+  "commandPalette": {
+    "placeholder": "Digite um comando ou navegue...",
+    "empty": "Nenhum comando encontrado.",
+    "groups": {
+      "navigation": "Navegação",
+      "actions": "Ações rápidas",
+      "links": "Links externos"
+    },
+    "items": {
+      "projects": "Ir para Projetos",
+      "stack": "Ir para Tecnologias",
+      "process": "Ir para Como trabalho",
+      "contact": "Ir para Contato",
+      "resume": "Baixar Currículo (PDF)",
+      "copyEmail": "Copiar e-mail (yankaikys@gmail.com)",
+      "emailCopied": "E-mail copiado!",
+      "toggleTheme": "Alternar tema Claro / Escuro",
+      "switchLang": "Mudar idioma para Inglês"
+    },
+    "footerHint": "↑↓ navegar · Enter executar · Esc fechar"
   },
   "hero": {
-    "description": "Transformo ideias em experiências digitais inovadoras, utilizando tecnologias de ponta. Especialista em criar soluções intuitivas e elegantes para desafios complexos. E, claro, um grande apreciador de café!",
-    "developer": "Chega mais! ☕",
-    "developerCoffee": "Aproveitando que você tá aqui, que tal mais um café? ☕️",
-    "resume": "Currículo",
-    "contact": "Contato"
+    "role": "Engenheiro Full Stack & Mobile",
+    "location": "Brasil",
+    "headline": "Construo sistemas web, apps mobile e produtos SaaS.",
+    "description": "Sou Yan Kaiky. Trabalho do banco de dados à interface - APIs em Node.js, NestJS e Go, aplicações web em Vite e Next.js, e apps em Flutter e React Native.",
+    "primaryCta": "Entrar em contato",
+    "resume": "Currículo (PDF)",
+    "shortcutHint": "Pressione ⌘K para navegação rápida"
   },
   "projects": {
     "title": "Projetos",
-    "firstProject": "A Wide Webs é uma empresa de tecnologia especializada no desenvolvimento de plataformas SaaS, sistemas personalizados e soluções digitais inovadoras.",
-    "secondProject": "O caminho mais rápido para vender ou alugar o seu imóvel. Você cadastra o imóvel e, na hora, é conectado com as imobiliárias da sua região.",
-    "thirdProject": "Bora Negócios é uma plataforma digital que conecta os usuários a soluções financeiras reguladas, com total segurança, transparência e acompanhamento profissional.",
-    "fourthProject": "Uma landing page elegante e moderna, ideal para estabelecimentos que ainda não possuem um site e querem destacar sua identidade gastronômica na internet."
-  },
-  "projectCard": {
-    "view": "Website",
-    "gitHubView": "GitHub"
+    "subtitle": "Alguns trabalhos publicados nos últimos anos, entre produtos SaaS, apps mobile e sites.",
+    "viewProject": "Abrir site",
+    "filters": {
+      "all": "Todos",
+      "web": "Web & SaaS",
+      "mobile": "Mobile"
+    },
+    "items": {
+      "widewebs": {
+        "role": "Front-end",
+        "domain": "widewebs.com.br",
+        "description": "Site institucional da Wide Webs, empresa focada no desenvolvimento de plataformas SaaS e sistemas sob medida."
+      },
+      "corretei": {
+        "role": "Mobile & Infra",
+        "domain": "corretei.net",
+        "description": "Aplicativo para vender ou alugar imóveis que conecta proprietários às imobiliárias da região em tempo real, usando React Native, Supabase, Docker e IA nativa."
+      },
+      "boranegocios": {
+        "role": "Full Stack & Mobile",
+        "domain": "boranegocios.com.br",
+        "description": "Plataforma digital que conecta usuários a soluções financeiras reguladas. Construída com Flutter no app e NestJS, Prisma ORM, PostgreSQL e Bun no servidor."
+      },
+      "bistrocafe": {
+        "role": "Front-end",
+        "domain": "menuplacerestaurant.netlify.app",
+        "description": "Landing page para restaurantes e cafés apresentarem cardápio, identidade e informações de visita com foco em leitura rápida no celular."
+      }
+    }
   },
   "stack": {
-    "title": "Tecnologias"
+    "title": "Tecnologias",
+    "subtitle": "O que uso no dia a dia para tirar sistemas do papel e manter em produção.",
+    "diagram": {
+      "client": "Client",
+      "clientSub": "Web & Mobile",
+      "api": "API",
+      "apiSub": "NestJS · Go · Node",
+      "data": "Data",
+      "dataSub": "Postgres · Redis",
+      "cloud": "Cloud",
+      "cloudSub": "Docker · AWS · CI"
+    },
+    "layers": {
+      "frontend": "Front-end",
+      "backend": "Back-end & Dados",
+      "mobile": "Mobile",
+      "devops": "Infra & DevOps"
+    }
   },
   "process": {
-    "title": "Etapas do Processo",
-    "title1": "Planejamento",
-    "description1": "Fase inicial onde são definidos objetivos, estratégias, recursos e cronogramas, criando um roteiro claro para alcançar os resultados desejados.",
-    "title2": "Validação",
-    "description2": "Etapa de testes e ajustes para confirmar a viabilidade do planejamento, garantindo que as expectativas e os resultados sejam realistas e alcançáveis.",
-    "title3": "Execução",
-    "description3": "Momento de colocar o planejamento em prática, coordenando recursos e ações para transformar ideias em resultados concretos.",
-    "descriptionCoffee": "Pausa pra um café! ☕️",
-    "title4": "Manutenção",
-    "description4": "Fase contínua de monitoramento, correção e melhoria, assegurando que o que foi implementado opere com eficiência, segurança e alinhamento aos objetivos iniciais."
+    "title": "Como trabalho",
+    "subtitle": "Quatro etapas simples que sigo em projetos novos ou evolução de produtos existentes.",
+    "steps": {
+      "planning": {
+        "stage": "spec",
+        "title": "Planejamento",
+        "description": "Definimos o problema, o escopo real e o cronograma antes de abrir o editor. Sem promessas vagas nem funcionalidade sobrando."
+      },
+      "validation": {
+        "stage": "validate",
+        "title": "Validação",
+        "description": "Testo fluxos críticos, contratos de API e modelagem de dados cedo para evitar surpresas no meio do desenvolvimento."
+      },
+      "execution": {
+        "stage": "build",
+        "title": "Execução",
+        "description": "Entrego em ciclos curtos com código legível, revisão constante e café passado na mesa - você acompanha o sistema funcionando de verdade."
+      },
+      "maintenance": {
+        "stage": "deploy",
+        "title": "Manutenção",
+        "description": "Depois do deploy, acompanho logs, performance, correções e novas demandas conforme o produto ganha usuários."
+      }
+    }
   },
   "contact": {
-    "title": "Entre em Contato"
+    "title": "Contato",
+    "subtitle": "Quer conversar sobre um projeto, consultoria ou vaga de engenharia? Me mande uma mensagem por aqui ou direto no e-mail.",
+    "copyEmail": "Copiar",
+    "emailCopied": "Copiado",
+    "whatsapp": "WhatsApp"
   },
   "contactForm": {
     "name": "Nome",
+    "namePlaceholder": "Seu nome",
+    "email": "E-mail",
+    "emailPlaceholder": "voce@empresa.com",
     "message": "Mensagem",
+    "messagePlaceholder": "Conte sobre o projeto, prazo ou oportunidade...",
     "sending": "Enviando...",
-    "send": "Enviar Mensagem",
-    "sent": "Mensagem Enviada!"
-  },
-  "contactAnimation": {
-    "hover": "Chega mais com o mouse!",
-    "message": "Oi, eu sou a Boo! 👻 Quer falar com o gênio que me trouxe à (des)existência? Manda um sinal de fumaça, um WhatsApp ou até um boo no direct! ✌🏾"
+    "send": "Enviar mensagem",
+    "sent": "Mensagem enviada. Respondo em breve.",
+    "errorGeneric": "Não foi possível enviar agora. Tente novamente ou escreva direto para yankaikys@gmail.com.",
+    "errorRateLimited": "Muitas tentativas em pouco tempo. Aguarde alguns minutos ou escreva direto para yankaikys@gmail.com.",
+    "errors": {
+      "nameRequired": "Informe seu nome.",
+      "emailInvalid": "Informe um e-mail válido.",
+      "messageRequired": "Escreva uma mensagem com pelo menos 10 caracteres.",
+      "turnstileRequired": "Conclua a verificação de segurança antes de enviar."
+    }
   },
   "footer": {
-    "allRightsReserved": "Todos os direitos reservados"
+    "allRightsReserved": "Todos os direitos reservados",
+    "builtWith": "Código limpo e café."
   }
 }
