@@ -68,16 +68,16 @@ export const Hero = () => {
             className="lg:col-span-7 space-y-7"
           >
             {/* Live engineering metadata line */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-muted-foreground">
               <span className="text-foreground font-medium">Yan Kaiky</span>
               <span aria-hidden="true" className="text-border">
                 /
               </span>
               <span className="text-primary">{t("role")}</span>
-              <span aria-hidden="true" className="text-border">
+              <span aria-hidden="true" className="hidden sm:inline text-border">
                 ·
               </span>
-              <span>
+              <span className="w-full sm:w-auto text-muted-foreground/90">
                 {t("location")}
                 {brTime ? ` · ${brTime} BRT` : ""}
               </span>
@@ -155,7 +155,7 @@ export const Hero = () => {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.06, ease: "easeOut" }}
-            className="lg:col-span-5 lg:justify-self-end w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]"
+            className="lg:col-span-5 lg:justify-self-end w-full sm:max-w-[360px]"
           >
             <div className="relative p-2 rounded-lg border border-border/70 bg-surface/50">
               {/* Precision corner markers */}

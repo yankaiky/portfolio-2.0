@@ -22,7 +22,7 @@ export const Footer = () => {
             © {new Date().getFullYear()} Yan Kaiky. {t("allRightsReserved")}.
           </p>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
               <Coffee className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               <span>{t("builtWith")}</span>

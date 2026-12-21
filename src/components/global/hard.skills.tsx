@@ -170,7 +170,7 @@ export const HardSkills = () => {
               onMouseEnter={() => setHoveredLayer(row.id)}
               onMouseLeave={() => setHoveredLayer(null)}
               className={cn(
-                "grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-5 px-2 -mx-2 rounded-md transition-colors duration-200 items-baseline",
+                "grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-5 md:px-2 md:-mx-2 rounded-md transition-colors duration-200 items-baseline",
                 highlighted && "bg-surface/80",
               )}
             >

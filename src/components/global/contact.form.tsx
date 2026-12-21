@@ -22,6 +22,7 @@ declare global {
         options: {
           sitekey: string;
           action?: string;
+          size?: "normal" | "compact" | "flexible";
           theme?: "light" | "dark" | "auto";
           callback: (token: string) => void;
           "expired-callback"?: () => void;
@@ -72,6 +73,7 @@ export const ContactForm = () => {
       {
         sitekey: TURNSTILE_SITE_KEY,
         action: "contact",
+        size: "flexible",
         theme: resolvedTheme === "light" ? "light" : "dark",
         callback: (token: string) => {
           setTurnstileToken(token);
@@ -305,8 +307,8 @@ export const ContactForm = () => {
         </div>
 
         {TURNSTILE_SITE_KEY && (
-          <div className="space-y-1.5">
-            <div ref={turnstileContainerRef} />
+          <div className="space-y-1.5 w-full overflow-hidden">
+            <div ref={turnstileContainerRef} className="w-full" />
             {errors.turnstile && (
               <p role="alert" className="text-xs text-destructive">
                 {errors.turnstile}
