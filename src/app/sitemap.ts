@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://yankaiky.dev";
+  const baseUrl = "https://yankaiky.com.br";
 
   return [
     {
