@@ -50,7 +50,7 @@ export const Process = () => {
           </div>
 
           {/* Pipeline timeline */}
-          <ol className="lg:col-span-8 relative border-l border-border/80 ml-2 pl-7 space-y-8">
+          <ol className="lg:col-span-8 relative border-l border-border/80 ml-[7px] pl-6 space-y-6 sm:space-y-8">
             {steps.map((step) => (
               <li
                 key={step.number}
@@ -59,7 +59,7 @@ export const Process = () => {
                 {/* Commit / stage node on vertical rail */}
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[35px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-border bg-background transition-colors duration-200 group-hover:border-primary"
+                  className="absolute -left-[31px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-border bg-background transition-colors duration-200 group-hover:border-primary"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60 transition-colors duration-200 group-hover:bg-primary" />
                 </span>

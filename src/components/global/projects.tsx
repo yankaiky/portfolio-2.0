@@ -99,7 +99,7 @@ export const Projects = () => {
           <div
             role="tablist"
             aria-label={t("title")}
-            className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-surface p-1 self-start md:self-auto"
+            className="grid grid-cols-3 sm:inline-flex items-center gap-1 rounded-md border border-border/80 bg-surface p-1 w-full sm:w-auto"
           >
             {filters.map((filter) => {
               const isSelected = activeFilter === filter.id;
@@ -111,7 +111,7 @@ export const Projects = () => {
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(filter.id)}
                   className={cn(
-                    "relative min-h-[36px] px-3 rounded-sm font-mono text-xs transition-colors",
+                    "relative inline-flex items-center justify-center min-h-[38px] px-2.5 sm:px-3 rounded-sm font-mono text-xs transition-colors whitespace-nowrap",
                     isSelected
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground",
