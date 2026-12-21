@@ -22,7 +22,7 @@ export const Projects = () => {
       description: t("items.widewebs.description"),
       image: "/projects/widewebs.webp",
       link: "https://widewebs.com.br",
-      tags: ["React", "TypeScript", "TailwindCSS", "Vite"],
+      tags: ["React", "TypeScript", "TailwindCSS", "Vite", "CyberSecurity"],
     },
     {
       index: "02",

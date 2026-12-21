@@ -40,14 +40,14 @@
     "role": "Engenheiro Full Stack & Mobile",
     "location": "Brasil",
     "headline": "Construo sistemas web, apps mobile e produtos SaaS.",
-    "description": "Sou Yan Kaiky. Trabalho do banco de dados à interface - APIs em Node.js, NestJS e Go, aplicações web em Vite e Next.js, e apps em Flutter e React Native.",
+    "description": "Trabalho do banco de dados à interface: APIs em Node.js, NestJS e Go, aplicações web em Vite e Next.js, e apps em Flutter e React Native.",
     "primaryCta": "Entrar em contato",
     "resume": "Currículo (PDF)",
     "shortcutHint": "Pressione ⌘K para navegação rápida"
   },
   "projects": {
     "title": "Projetos",
-    "subtitle": "Alguns trabalhos publicados nos últimos anos, entre produtos SaaS, apps mobile e sites.",
+    "subtitle": "Alguns trabalhos publicados nos últimos meses, entre produtos SaaS, apps mobile e sites.",
     "viewProject": "Abrir site",
     "filters": {
       "all": "Todos",
