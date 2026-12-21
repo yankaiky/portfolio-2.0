@@ -182,18 +182,18 @@ export const HardSkills = () => {
               >
                 {row.title}
               </dt>
-              <dd className="md:col-span-8 flex flex-wrap gap-2">
+              <dd className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-wrap gap-2">
                 {row.skills.map((skill) => (
                   <span
                     key={skill.name}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-surface px-2.5 py-1 font-mono text-xs text-foreground/90 hover:border-primary/45 transition-colors"
+                    className="inline-flex items-center gap-2 md:gap-1.5 rounded-md border border-border/80 bg-surface px-3 py-2 md:px-2.5 md:py-1 font-mono text-xs text-foreground/90 hover:border-primary/45 transition-colors"
                   >
                     <span
                       aria-hidden="true"
                       className="h-1.5 w-1.5 rounded-full shrink-0"
                       style={{ backgroundColor: skill.color }}
                     />
-                    <span>{skill.name}</span>
+                    <span className="truncate">{skill.name}</span>
                   </span>
                 ))}
               </dd>

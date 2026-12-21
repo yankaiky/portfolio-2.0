@@ -307,8 +307,8 @@ export const ContactForm = () => {
         </div>
 
         {TURNSTILE_SITE_KEY && (
-          <div className="space-y-1.5 w-full overflow-hidden">
-            <div ref={turnstileContainerRef} className="w-full" />
+          <div className="space-y-1.5 w-full">
+            <div ref={turnstileContainerRef} className="w-full min-h-[65px]" />
             {errors.turnstile && (
               <p role="alert" className="text-xs text-destructive">
                 {errors.turnstile}

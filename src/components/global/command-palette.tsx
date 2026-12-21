@@ -27,7 +27,20 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
+
+const subscribeNoop = () => () => {};
+
+function getShortcutSnapshot(): string | null {
+  const ua = navigator.userAgent || "";
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return null;
+  return /Mac|Macintosh/i.test(ua) ? "⌘K" : "Ctrl K";
+}
+
+function getShortcutServerSnapshot(): string | null {
+  return null;
+}
 
 interface CommandItem {
   id: string;
@@ -51,6 +64,11 @@ export const CommandPalette = () => {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
+  const shortcutLabel = useSyncExternalStore(
+    subscribeNoop,
+    getShortcutSnapshot,
+    getShortcutServerSnapshot,
+  );
   const inputRef = useRef<HTMLInputElement>(null);
 
   const close = useCallback(() => {
@@ -279,13 +297,18 @@ export const CommandPalette = () => {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={tA11y("openCommandPalette")}
-        className="inline-flex items-center gap-2 h-9 px-2.5 rounded-md border border-border/80 bg-surface/80 text-xs text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors"
+        className="inline-flex items-center justify-center gap-2 h-11 w-11 md:h-9 md:w-auto md:px-2.5 rounded-md border border-border/80 bg-surface/80 text-xs text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors"
       >
-        <Terminal className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+        <Terminal
+          className="h-4 w-4 md:h-3.5 md:w-3.5 text-primary"
+          aria-hidden="true"
+        />
         <span className="hidden lg:inline">{tNav("commandHint")}</span>
-        <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-secondary text-foreground/80 border border-border/80">
-          ⌘K
-        </kbd>
+        {shortcutLabel && (
+          <kbd className="hidden md:inline-flex font-mono text-[10px] px-1.5 py-0.5 rounded bg-secondary text-foreground/80 border border-border/80">
+            {shortcutLabel}
+          </kbd>
+        )}
       </button>
 
       {open && (

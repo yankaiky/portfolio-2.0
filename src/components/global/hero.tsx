@@ -117,7 +117,7 @@ export const Hero = () => {
 
             {/* Plain text social row + subtle keyboard hint */}
             <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-4">
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <ul className="flex items-center gap-2.5 sm:gap-x-5 sm:gap-y-2 sm:flex-wrap">
                 {SOCIAL_LINKS.map((item) => {
                   const isMail = item.href.startsWith("mailto:");
                   return (
@@ -126,15 +126,16 @@ export const Hero = () => {
                         href={item.href}
                         target={isMail ? undefined : "_blank"}
                         rel={isMail ? undefined : "noopener noreferrer"}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[32px] font-mono text-xs text-muted-foreground hover:text-foreground transition-colors group"
+                        aria-label={item.label}
+                        className="inline-flex items-center justify-center sm:justify-start gap-1.5 h-11 w-11 sm:h-auto sm:w-auto sm:min-h-[32px] rounded-md border border-border/80 sm:border-0 bg-surface/60 sm:bg-transparent font-mono text-xs text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors group"
                       >
-                        <span className="text-muted-foreground/80 group-hover:text-primary transition-colors">
+                        <span className="text-foreground/85 sm:text-muted-foreground/80 group-hover:text-primary transition-colors">
                           {item.icon}
                         </span>
-                        <span>{item.label}</span>
+                        <span className="hidden sm:inline">{item.label}</span>
                         {!isMail && (
                           <ArrowUpRight
-                            className="h-3.5 w-3.5 text-primary/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                            className="hidden sm:inline h-3.5 w-3.5 text-primary/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
                             aria-hidden="true"
                           />
                         )}
@@ -155,7 +156,7 @@ export const Hero = () => {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.06, ease: "easeOut" }}
-            className="lg:col-span-5 lg:justify-self-end w-full sm:max-w-[360px]"
+            className="lg:col-span-5 mx-auto lg:mx-0 lg:justify-self-end w-full sm:max-w-[360px]"
           >
             <div className="relative p-2 rounded-lg border border-border/70 bg-surface/50">
               {/* Precision corner markers */}
