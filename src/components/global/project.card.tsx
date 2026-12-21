@@ -11,6 +11,7 @@ const TECH_COLORS: Record<string, string> = {
   TypeScript: "#3178C6",
   TailwindCSS: "#38BDF8",
   Vite: "#F59E0B",
+  CyberSecurity: "#E20B00",
   Supabase: "#3ECF8E",
   Docker: "#2496ED",
   "IA Nativa": "#10B981",
