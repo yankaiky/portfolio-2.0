@@ -61,12 +61,12 @@ export async function generateMetadata({
     authors: [
       {
         name: "Yan Kaiky",
-        url: "https://yankaiky.dev",
+        url: "https://yankaiky.com.br",
       },
     ],
-    metadataBase: new URL("https://yankaiky.dev"),
+    metadataBase: new URL("https://yankaiky.com.br"),
     alternates: {
-      canonical: "https://yankaiky.dev",
+      canonical: "https://yankaiky.com.br",
       languages: {
         "pt-br": "/pt-br",
         en: "/en",
@@ -75,7 +75,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale,
-      url: "https://yankaiky.dev",
+      url: "https://yankaiky.com.br",
       siteName: "Yan Kaiky",
       title: "Yan Kaiky - Full Stack & Mobile Engineer",
       description,
