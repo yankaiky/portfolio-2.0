@@ -26,8 +26,8 @@ const SOCIAL_LINKS = [
     icon: <WhatsApp size="xs" className="h-3.5 w-3.5" />,
   },
   {
-    label: "yankaikys@gmail.com",
-    href: "mailto:yankaikys@gmail.com",
+    label: "yankaiky@icloud.com",
+    href: "mailto:yankaiky@icloud.com",
     icon: <Email size="xs" className="h-3.5 w-3.5" />,
   },
 ];

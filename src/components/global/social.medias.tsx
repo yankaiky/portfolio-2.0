@@ -29,7 +29,7 @@ export const SocialMedias: FC<ISocialMediasProps> = ({
       label: "WhatsApp",
     },
     {
-      href: "mailto:yankaikys@gmail.com",
+      href: "mailto:yankaiky@icloud.com",
       icon: <Email size="xs" />,
       label: "Email",
     },
