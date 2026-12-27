@@ -29,7 +29,7 @@
       "process": "Ir para Como trabalho",
       "contact": "Ir para Contato",
       "resume": "Baixar Currículo (PDF)",
-      "copyEmail": "Copiar e-mail (yankaikys@gmail.com)",
+      "copyEmail": "Copiar e-mail (yankaiky@icloud.com)",
       "emailCopied": "E-mail copiado!",
       "toggleTheme": "Alternar tema Claro / Escuro",
       "switchLang": "Mudar idioma para Inglês"
@@ -140,8 +140,8 @@
     "sending": "Enviando...",
     "send": "Enviar mensagem",
     "sent": "Mensagem enviada. Respondo em breve.",
-    "errorGeneric": "Não foi possível enviar agora. Tente novamente ou escreva direto para yankaikys@gmail.com.",
-    "errorRateLimited": "Muitas tentativas em pouco tempo. Aguarde alguns minutos ou escreva direto para yankaikys@gmail.com.",
+    "errorGeneric": "Não foi possível enviar agora. Tente novamente ou escreva direto para yankaiky@icloud.com.",
+    "errorRateLimited": "Muitas tentativas em pouco tempo. Aguarde alguns minutos ou escreva direto para yankaiky@icloud.com.",
     "errors": {
       "nameRequired": "Informe seu nome.",
       "emailInvalid": "Informe um e-mail válido.",

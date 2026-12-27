@@ -1,3 +1,4 @@
+import { buildContactEmail } from "@/lib/email/contact-email-template";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -6,6 +7,8 @@ const MAX_BODY_BYTES = 8_192;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const EXPECTED_TURNSTILE_ACTION = "contact";
+const DEFAULT_FROM_EMAIL = "Yan Kaiky Portfolio <contato@yankaiky.com.br>";
+const DEFAULT_TO_EMAIL = "yankaiky@icloud.com";
 
 interface ContactPayload {
   name?: unknown;
@@ -232,44 +235,49 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "turnstile_failed" }, { status: 403 });
   }
 
-  const serviceId = await getEnvVar("EMAILJS_SERVICE_ID");
-  const templateId = await getEnvVar("EMAILJS_TEMPLATE_ID");
-  const publicKey = await getEnvVar("EMAILJS_PUBLIC_KEY");
-  const privateKey = await getEnvVar("EMAILJS_PRIVATE_KEY");
+  const resendApiKey = await getEnvVar("RESEND_API_KEY");
+  const fromEmail =
+    (await getEnvVar("RESEND_FROM_EMAIL")) || DEFAULT_FROM_EMAIL;
+  const toEmail = (await getEnvVar("RESEND_TO_EMAIL")) || DEFAULT_TO_EMAIL;
 
-  if (!serviceId || !templateId || !publicKey) {
+  if (!resendApiKey) {
+    console.error("[contact] Resend failed: RESEND_API_KEY is missing");
     return NextResponse.json({ error: "service_unavailable" }, { status: 503 });
   }
 
+  const { subject, html, text } = buildContactEmail({
+    name,
+    email,
+    message,
+  });
+
   try {
-    const emailRes = await fetch(
-      "https://api.emailjs.com/api/v1.0/email/send",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(10_000),
-        body: JSON.stringify({
-          service_id: serviceId,
-          template_id: templateId,
-          user_id: publicKey,
-          ...(privateKey ? { accessToken: privateKey } : {}),
-          template_params: {
-            name,
-            email,
-            message,
-          },
-        }),
+    const emailRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json",
       },
-    );
+      signal: AbortSignal.timeout(10_000),
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [toEmail],
+        reply_to: email,
+        subject,
+        html,
+        text,
+      }),
+    });
 
     if (!emailRes.ok) {
       const reason = await emailRes.text().catch(() => "");
-      console.error(`[contact] EmailJS rejected (${emailRes.status}):`, reason);
+      console.error(`[contact] Resend rejected (${emailRes.status}):`, reason);
       return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
     }
 
     return NextResponse.json({ ok: true }, { status: 200 });
-  } catch {
+  } catch (err) {
+    console.error("[contact] Resend fetch error:", err);
     return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
   }
 }
