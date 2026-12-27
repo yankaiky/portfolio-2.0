@@ -1,0 +1,107 @@
+<svg width="1200" height="340" viewBox="0 0 1200 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="heroAmbient" cx="78%" cy="28%" r="55%" fx="78%" fy="28%">
+      <stop offset="0%" stop-color="#2AC089" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#1D8660" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0D0D0F" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2AC089" stop-opacity="0" />
+      <stop offset="50%" stop-color="#2AC089" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#2AC089" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18181B" />
+      <stop offset="100%" stop-color="#121215" />
+    </linearGradient>
+    <pattern id="techGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#27272A" stroke-width="1" stroke-opacity="0.32" />
+    </pattern>
+    <clipPath id="roundedClip">
+      <rect x="0.5" y="0.5" width="1199" height="339" rx="16" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#roundedClip)">
+    <!-- Base Obsidian Background -->
+    <rect width="1200" height="340" fill="#0D0D0F" />
+    <rect width="1200" height="340" fill="url(#techGrid)" />
+    <rect width="1200" height="340" fill="url(#heroAmbient)" />
+
+    <!-- Top Emerald Accent Line -->
+    <rect x="160" y="0" width="880" height="2" fill="url(#accentLine)" />
+
+    <!-- Subtle Circuit Motifs (inspired by og-image.png) -->
+    <g stroke="#2AC089" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+      <path d="M 920 42 H 1040 L 1068 70 H 1148" />
+      <circle cx="920" cy="42" r="3" fill="#2AC089" />
+      <circle cx="1148" cy="70" r="3" fill="#2AC089" />
+
+      <path d="M 970 64 H 1030 L 1054 88 H 1126" stroke-opacity="0.22" />
+      <circle cx="970" cy="64" r="2.5" fill="#2AC089" fill-opacity="0.5" />
+      <circle cx="1126" cy="88" r="2.5" fill="#2AC089" fill-opacity="0.5" />
+
+      <path d="M 1148 110 V 196 L 1118 226 V 268" stroke-opacity="0.22" />
+      <circle cx="1148" cy="110" r="2.5" fill="#2AC089" fill-opacity="0.5" />
+      <circle cx="1118" cy="268" r="3" fill="#2AC089" />
+    </g>
+
+    <!-- Status Pill -->
+    <rect x="64" y="48" width="276" height="30" rx="15" fill="#151517" stroke="#27272A" stroke-width="1" />
+    <circle cx="84" cy="63" r="4.5" fill="#2AC089" />
+    <circle cx="84" cy="63" r="8" fill="#2AC089" fill-opacity="0.2" />
+    <text x="100" y="67.5" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="0.8">
+      PORTFOLIO 2.0 · PT-BR / EN
+    </text>
+
+    <!-- Main Title -->
+    <text x="64" y="144" fill="#F2F0EC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">
+      Yan Kaiky<tspan fill="#2AC089">.</tspan>
+    </text>
+
+    <!-- Subtitle -->
+    <text x="64" y="184" fill="#A1A1AA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">
+      Full Stack &amp; Mobile Engineer — Web, SaaS, APIs &amp; Edge Systems
+    </text>
+
+    <!-- Architecture Flow Nodes (mirroring HardSkills diagram) -->
+    <!-- Node 1: CLIENT -->
+    <rect x="64" y="226" width="224" height="68" rx="10" fill="url(#cardBg)" stroke="#2AC089" stroke-opacity="0.55" stroke-width="1.2" />
+    <circle cx="268" cy="246" r="4" fill="#2AC089" />
+    <text x="82" y="251" fill="#F2F0EC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">01 · CLIENT</text>
+    <text x="82" y="274" fill="#9B9BA1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Next.js 16 · React 19 · Tailwind</text>
+
+    <!-- Connector 1 -->
+    <line x1="288" y1="260" x2="328" y2="260" stroke="#2AC089" stroke-width="1.5" stroke-dasharray="4 4" />
+    <polygon points="328,256 336,260 328,264" fill="#2AC089" />
+
+    <!-- Node 2: I18N & UI -->
+    <rect x="338" y="226" width="224" height="68" rx="10" fill="url(#cardBg)" stroke="#27272A" stroke-width="1.2" />
+    <circle cx="542" cy="246" r="4" fill="#2AC089" fill-opacity="0.65" />
+    <text x="356" y="251" fill="#F2F0EC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">02 · EXPERIENCE</text>
+    <text x="356" y="274" fill="#9B9BA1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">next-intl · ⌘K · Framer Motion</text>
+
+    <!-- Connector 2 -->
+    <line x1="562" y1="260" x2="602" y2="260" stroke="#2AC089" stroke-width="1.5" stroke-dasharray="4 4" />
+    <polygon points="602,256 610,260 602,264" fill="#2AC089" />
+
+    <!-- Node 3: SECURITY -->
+    <rect x="612" y="226" width="224" height="68" rx="10" fill="url(#cardBg)" stroke="#27272A" stroke-width="1.2" />
+    <circle cx="816" cy="246" r="4" fill="#2AC089" fill-opacity="0.65" />
+    <text x="630" y="251" fill="#F2F0EC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">03 · CONTACT API</text>
+    <text x="630" y="274" fill="#9B9BA1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Turnstile · Rate Limit · Resend</text>
+
+    <!-- Connector 3 -->
+    <line x1="836" y1="260" x2="876" y2="260" stroke="#2AC089" stroke-width="1.5" stroke-dasharray="4 4" />
+    <polygon points="876,256 884,260 876,264" fill="#2AC089" />
+
+    <!-- Node 4: EDGE -->
+    <rect x="886" y="226" width="224" height="68" rx="10" fill="url(#cardBg)" stroke="#27272A" stroke-width="1.2" />
+    <circle cx="1090" cy="246" r="4" fill="#2AC089" fill-opacity="0.65" />
+    <text x="904" y="251" fill="#F2F0EC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">04 · EDGE CLOUD</text>
+    <text x="904" y="274" fill="#9B9BA1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Cloudflare Workers · OpenNext</text>
+  </g>
+
+  <!-- Outer Border -->
+  <rect x="0.5" y="0.5" width="1199" height="339" rx="16" stroke="#27272A" stroke-width="1" />
+</svg>
