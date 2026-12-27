@@ -133,14 +133,14 @@ export const CommandPalette = () => {
         ),
         action: async () => {
           try {
-            await navigator.clipboard.writeText("yankaikys@gmail.com");
+            await navigator.clipboard.writeText("yankaiky@icloud.com");
             setCopied(true);
             setTimeout(() => {
               setCopied(false);
               close();
             }, 900);
           } catch {
-            window.location.href = "mailto:yankaikys@gmail.com";
+            window.location.href = "mailto:yankaiky@icloud.com";
             close();
           }
         },

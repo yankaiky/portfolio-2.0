@@ -6,7 +6,7 @@ import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-const DIRECT_EMAIL = "yankaikys@gmail.com";
+const DIRECT_EMAIL = "yankaiky@icloud.com";
 const WHATSAPP_URL =
   "https://wa.me/5547999556723?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto.";
 

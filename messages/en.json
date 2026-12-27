@@ -29,7 +29,7 @@
       "process": "Jump to How I work",
       "contact": "Jump to Contact",
       "resume": "Download Resume (PDF)",
-      "copyEmail": "Copy email (yankaikys@gmail.com)",
+      "copyEmail": "Copy email (yankaiky@icloud.com)",
       "emailCopied": "Email copied!",
       "toggleTheme": "Toggle Light / Dark theme",
       "switchLang": "Switch language to Portuguese"
@@ -140,8 +140,8 @@
     "sending": "Sending...",
     "send": "Send message",
     "sent": "Message sent. I'll reply soon.",
-    "errorGeneric": "Couldn't send right now. Try again or write directly to yankaikys@gmail.com.",
-    "errorRateLimited": "Too many attempts. Please wait a few minutes or email yankaikys@gmail.com directly.",
+    "errorGeneric": "Couldn't send right now. Try again or write directly to yankaiky@icloud.com.",
+    "errorRateLimited": "Too many attempts. Please wait a few minutes or email yankaiky@icloud.com directly.",
     "errors": {
       "nameRequired": "Please enter your name.",
       "emailInvalid": "Please enter a valid email address.",

@@ -6,7 +6,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { FC, ReactNode, Suspense } from "react";
 import "../globals.css";
 
@@ -157,16 +156,6 @@ const RootLayout: FC<IRootLayoutProps> = async ({ children, params }) => {
             </NextIntlClientProvider>
           </Suspense>
         </ThemeProvider>
-        {process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN && (
-          <Script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={JSON.stringify({
-              token: process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN,
-            })}
-            strategy="afterInteractive"
-          />
-        )}
       </body>
     </html>
   );
